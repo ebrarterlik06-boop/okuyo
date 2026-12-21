@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Okuyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light dark;--bg:light-dark(#faf7f5,#121014);--card:light-dark(#fff,#1d1a20);--ink:light-dark(#1f1a22,#f3eef5);--soft:light-dark(#8c8290,#a39aa8);--acc:#ff5c8d}
+  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+  .tabs{position:fixed;inset:0 0 calc(64px + env(safe-area-inset-bottom)) 0;overflow-y:auto}
+  .tab{display:none}.tab.on{display:block}
+  .wrap{max-width:1000px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 20px 30px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .top h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .add{width:48px;height:48px;border-radius:16px;border:none;background:var(--ink);color:var(--bg);font-size:28px;line-height:1;display:grid;place-items:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px}
+  @media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+  .bk{border:none;background:none;padding:0;text-align:start;color:var(--ink);-webkit-touch-callout:none;user-select:none}
+  .bk img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:light-dark(#eee8e6,#2a262d);box-shadow:0 1px 2px #0000001a,0 10px 24px #00000014}
+  .cvw{position:relative}
+  .cvw .ld{position:absolute;inset:0;border-radius:10px;background:#0008;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
+  .cvw .ld i{width:32px;height:32px;border-radius:50%;border:3px solid #ffffff44;border-top-color:#fff;animation:spin 1s linear infinite}
+  .cvw .ld small{font-size:13px;font-weight:700;text-align:center;padding:0 10px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bk span{display:block;margin-top:10px;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .empty{min-height:60vh;display:grid;place-items:center;text-align:center}
+  .empty p{color:var(--soft);margin:0 0 20px}
+  .big{border:none;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;padding:15px 26px;min-height:52px}
+  nav.bn{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;background:var(--card);border-top:1px solid light-dark(#eee7ea,#2c2830);z-index:10}
+  nav.bn a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--soft);font-size:12px;font-weight:700}
+  nav.bn a svg{width:24px;height:24px}
+  nav.bn a.on{color:var(--ink)}
+  nav.bn a.on svg{color:var(--acc)}
+  .dz{border:2px dashed light-dark(#e3d9de,#3a343e);border-radius:22px;background:var(--card);padding:36px 20px;text-align:center;cursor:pointer}
+  .dz.over{border-color:var(--acc)}
+  .lk{display:flex;gap:8px;margin:8px 0 4px}
+  .lk .inp{flex:1;min-width:0}
+  .lk button{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;cursor:pointer}
+  .scr[hidden]{display:none}
+  .scr{display:block;width:100%;text-align:start;margin:10px 0 4px;padding:14px 16px;border-radius:16px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+  .scr small{display:block;font-weight:500;font-size:13px;opacity:.9;margin-top:2px}
+  .pk{display:flex;gap:10px;margin:12px 0 4px}
+  .pk button{flex:1;min-height:48px;border-radius:14px;border:1px solid light-dark(#e6e0e4,#332e36);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .dz b{display:block;font-size:18px;margin-top:10px}
+  .dz p{color:var(--soft);margin:4px 0 0;font-size:14px}
+  .dz .ic{width:60px;height:60px;margin:0 auto;border-radius:18px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:30px}
+  .lst{margin-top:26px}
+  .lst h2{font-size:18px;margin:0 0 10px}
+  .it{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;background:var(--card);margin-bottom:10px;border:none;width:100%;text-align:start}
+  .it img{width:46px;height:62px;border-radius:8px;object-fit:cover;flex:none;background:light-dark(#eee8e6,#2a262d)}
+  .it .m{flex:1}
+  .it b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .it small{color:var(--soft);font-size:13px}
+  .it .pb{height:5px;border-radius:5px;background:light-dark(#f0eaed,#2c2830);overflow:hidden;margin-top:6px}
+  .it .pb i{display:block;height:100%;background:var(--acc)}
+  .it .idl{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--soft);font-size:18px;background:var(--bg)}
+  .it .ok{color:#2fb47c;font-weight:800;font-size:13px}
+  .lng{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--soft);font-size:14px;font-weight:700}
+  .lng select{flex:1;height:46px;border-radius:14px;border:1px solid light-dark(#e6e0e4,#332e36);background:var(--card);padding:0 12px;font-weight:700;color:var(--ink)}
+  .grp{background:var(--card);border-radius:20px;padding:4px 16px;margin-bottom:18px}
+  .grp h3{font-size:13px;color:var(--soft);margin:14px 0 2px;font-weight:700}
+  .row{padding:12px 0;border-bottom:1px solid light-dark(#f2ecef,#2a262e)}
+  .row:last-child{border:0}
+  .hint{margin:8px 0 0;font-size:13px;color:var(--soft)}
+  .hint a{color:var(--acc);font-weight:700}
+  .ta{height:auto;padding:10px 12px;font-family:inherit;resize:vertical;line-height:1.4}
+  .inp{width:100%;height:46px;border-radius:12px;border:1px solid light-dark(#e6e0e4,#332e36);background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
+  .appbtn[hidden],.appwrap[hidden],.howbox[hidden]{display:none}
+  .appwrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .howbtn{background:none;border:0;color:var(--soft);font-size:13px;font-weight:700;text-decoration:underline;padding:4px 2px;cursor:pointer;font-family:inherit}
+  .howbox{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--card,rgba(127,127,127,.12));font-size:14px;line-height:1.45}
+  .appbtn{display:inline-flex;align-items:center;gap:6px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:14px;padding:10px 14px;text-decoration:none;min-height:44px}
+  .notice{background:light-dark(#fff3e8,#2a2018);border-radius:16px;padding:14px 16px;margin-top:14px;font-size:14px}
+  .notice a{color:var(--acc);font-weight:700}
+  a.lnk{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);font-weight:700;min-height:48px}
+  a.lnk span{color:var(--soft);font-size:20px}
+  .row b{display:block;font-size:15px;margin-bottom:8px}
+  .seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;gap:4px}
+  .seg button{flex:1;border:none;background:none;border-radius:10px;min-height:42px;font-weight:700;font-size:14px;color:var(--soft)}
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 6px #0000001a}
+  .ov{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;justify-content:center;z-index:20}
+  .ov.open{display:flex}
+  .sh{background:var(--card);width:min(460px,100%);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+  @media (min-width:700px){.ov{align-items:center}.sh{border-radius:24px}}
+  .sh input{width:100%;height:50px;border-radius:14px;border:1px solid light-dark(#e6e0e4,#332e36);background:var(--bg);padding:0 14px;font-size:17px;font-weight:700}
+  .sh .r{display:flex;gap:10px;margin-top:12px}
+  .sh .r button{flex:1;border:none;border-radius:14px;min-height:48px;font-weight:700;background:light-dark(#f1ecef,#2a262d)}
+  .sh .r .ok{background:var(--ink);color:var(--bg)}
+  .sh .r .del{color:#e0435c}
+  .dlb{display:block;width:100%;margin-top:10px;border:none;background:none;color:var(--soft);font-weight:700;font-size:14px;min-height:40px}
+  .bar .sm{width:38px;height:38px;font-size:16px;opacity:.8}
+  .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-size:14px;font-weight:700;display:none;z-index:40;max-width:calc(100% - 24px);text-align:center}
+  .toast.show{display:block}
+</style>
+<div class="tabs" id="tabs">
+  <section class="tab" id="t-read"><div class="wrap">
+    <div class="top"><h1>Sayfalar</h1><a class="add" href="#upload" aria-label="Sayfa yükle" style="text-decoration:none">+</a></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+  <section class="tab" id="t-upload"><div class="wrap">
+    <div class="top"><h1>Yükle</h1><span class="appwrap" id="appWrap" hidden><a class="appbtn" id="appBtn" href="https://github.com/ebrarterlik06-boop/okuyo/releases/latest/download/okuyo.apk">📱 Uygulamayı indir</a><button class="howbtn" id="howBtn" type="button">Nasıl yüklenir?</button></span></div>
+    <div class="howbox" id="howBox" hidden>İndirme bitince bildirimden <b>okuyo.apk</b> dosyasına dokun ve <b>Yükle</b>'ye bas. Telefon izin isterse <b>"Bu kaynağa izin ver"</b>i açıp tekrar dene.</div>
+    <div class="dz" id="dz" role="button" tabindex="0"><div class="ic">↑</div><b>Sayfaları seç</b><p>Resimler, PDF veya CBZ · bir bölümün tüm sayfaları</p></div>
+    <div class="pk"><button type="button" id="pkPhoto">🖼 Galeri</button><button type="button" id="pkFile">📁 Dosya</button><button type="button" id="pkCam">📷 Kamera</button></div>
+    <form class="lk" id="lkForm"><input class="inp" id="lkUrl" type="url" inputmode="url" placeholder="Resim, PDF veya CBZ linki yapıştır" autocomplete="off"><button type="submit">Ekle</button></form>
+    <button type="button" class="scr" id="scrBtn" hidden>🎮 Ekran çevirisi <small>Oyunlarda ve diğer uygulamalarda yazıları ekranın üstünde çevirir</small></button>
+    <label class="lng">Çeviri dili
+      <select id="uLang">
+        <option value="tr">Türkçe</option><option value="en">İngilizce</option><option value="de">Almanca</option><option value="fr">Fransızca</option>
+        <option value="es">İspanyolca</option><option value="it">İtalyanca</option><option value="pt">Portekizce</option><option value="ru">Rusça</option>
+        <option value="ar">Arapça</option><option value="az">Azerbaycanca</option><option value="ja">Japonca</option><option value="ko">Korece</option><option value="zh">Çince</option>
+      </select></label>
+    <div class="notice" id="note" hidden>Web sitesinde çeviri yavaş olabilir. Daha hızlı ve kaliteli çeviri için yukarıdan uygulamayı indir.</div>
+    <div class="lst" id="ulist"></div>
+  </div></section>
+  <section class="tab" id="t-settings"><div class="wrap">
+    <div class="top"><h1>Ayarlar</h1></div>
+    <div class="grp"><h3>Sayfa çevirme</h3>
+      <div class="row"><b>Çevirme şekli</b><div class="seg" data-k="mode"><button data-v="book">Kitap</button><button data-v="slide">Kaydırma</button><button data-v="vertical">Dikey</button></div></div>
+      <div class="row"><b>Okuma yönü</b><div class="seg" data-k="dir"><button data-v="rtl">Sağdan sola</button><button data-v="ltr">Soldan sağa</button></div></div>
+      <div class="row"><b>Kenara dokununca sayfa çevir</b><div class="seg" data-k="tap"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div>
+    </div>
+    <div class="grp"><h3>Uygulama dili</h3>
+      <div class="row"><div class="seg" data-k="ui" data-keep><button data-v="tr">Türkçe</button><button data-v="en">English</button></div></div>
+    </div>
+    <div class="grp"><h3>Görünüm</h3>
+      <div class="row"><b>Sayfa boyutu</b><div class="seg" data-k="fit"><button data-v="screen">Ekrana sığdır</button><button data-v="width">Genişliğe sığdır</button></div></div>
+      <div class="row"><b>Okuma ışığı</b><div class="seg" data-k="light"><button data-v="normal">Normal</button><button data-v="warm">Sıcak</button><button data-v="night">Karanlık mod</button></div></div>
+      <div class="row"><b>Arka plan</b><div class="seg" data-k="bg"><button data-v="dark">Siyah</button><button data-v="white">Beyaz</button></div></div>
+    </div>
+    <div class="grp"><h3>Çeviri</h3>
+      <div class="row"><b>Çeviri türü</b><div class="seg" data-k="engine"><button data-v="free">Ücretsiz</button><button data-v="smart">Akıllı (Gemini)</button></div>
+        <p class="hint">Ücretsiz: cihazında, sınırsız. Akıllı: daha iyi çeviri, kendi ücretsiz Gemini anahtarınla.</p></div>
+      <div class="row"><b>Gemini anahtarı</b><input class="inp" id="key" type="password" placeholder="AIza…" autocomplete="off">
+        <p class="hint"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Buradan ücretsiz anahtar al</a> · Anahtar sadece bu cihazda saklanır.</p></div>
+      <div class="row"><b>Karakter isimleri</b><textarea class="inp ta" id="names" rows="4" placeholder="Her satıra bir isim. Örnek:&#10;Light&#10;Ryuk = Ryuk"></textarea>
+        <p class="hint">Bu isimler her sayfada aynı yazılır. İstersen "= " ile nasıl yazılacağını belirt.</p></div>
+    </div>
+    <div class="grp"><h3>Hakkında</h3>
+      <a class='row lnk' href='/gizlilik'>Gizlilik Politikası <span>›</span></a>
+      <a class='row lnk' href='/kullanim-sartlari'>Kullanım Şartları <span>›</span></a>
+      <div class="row" style="color:var(--soft);font-size:14px">Okuyo · Sürüm 27 · ayselterlik95@gmail.com</div>
+    </div>
+  </div></section>
+</div>
+<nav class="bn">
+  <a href="#read" data-t="read"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 1 2-2h13v2H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Oku</a>
+  <a href="#upload" data-t="upload"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yükle</a>
+  <a href="#settings" data-t="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ayarlar</a>
+</nav>
+<input type="file" id="file" accept="image/*,application/pdf,.cbz,.zip" multiple hidden>
+<input type="file" id="fileP" accept="image/*" multiple hidden>
+<input type="file" id="fileC" accept="image/*" capture="environment" hidden>
+<input type="file" id="fileF" accept="application/pdf,.pdf,.cbz,.zip,application/zip,application/x-cbz,.png,.jpg,.jpeg,.webp,.heic,.heif,.gif,.bmp" multiple hidden>
+<div class="ov" id="opts"><div class="sh">
+  <input id="oName" aria-label="Kitabın adı">
+  <button class="dlb" id="oDl">⬇ Cihaza indir</button>
+  <div class="r"><button class="del" id="oDel">Sil</button><button id="oNo">Vazgeç</button><button class="ok" id="oOk">Kaydet</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<style>
+  #reader{position:fixed;inset:0;background:#111;display:none;z-index:30;touch-action:none;user-select:none;-webkit-user-select:none}
+  #reader.open{display:block}
+  .stage{position:absolute;inset:0;perspective:1800px;overflow:hidden}
+  .pg{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;will-change:transform}
+  .pg .paper{position:relative;max-width:100%;max-height:100%;display:grid;place-items:center}
+  .pg img{display:block;max-width:100vw;max-height:100vh;max-height:100dvh;width:auto;height:auto;-webkit-user-drag:none;pointer-events:none}
+  .pg .shade{position:absolute;inset:0;pointer-events:none;opacity:0}
+  .pg .wait{width:30px;height:30px;border-radius:50%;border:3px solid #ffffff22;border-top-color:#ffffffaa;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;background:linear-gradient(#000b,#0000);color:#fff;transition:opacity .2s;z-index:5}
+  .bar button{width:44px;height:44px;border:none;border-radius:14px;background:#ffffff22;color:#fff;font-size:22px;display:grid;place-items:center}
+  .bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar span{font-weight:700;font-size:14px;opacity:.85}
+  #reader:not(.ui) .bar{opacity:0;pointer-events:none}
+  .fb{position:absolute;z-index:6;width:48px;height:48px;border-radius:50%;border:none;background:#0000004d;color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(6px);opacity:.75}
+  .fb:active{opacity:1}
+  #home{left:12px;top:max(12px,env(safe-area-inset-top))}
+  #reader.ui #home{opacity:0;pointer-events:none}
+  #pLeft,#pRight{bottom:max(18px,env(safe-area-inset-bottom))}
+  #pLeft{left:16px}#pRight{right:16px}
+  #reader.white .fb{background:#0000002e;color:#222}
+  #reader.vert #pLeft,#reader.vert #pRight{display:none}
+  #reader.white{background:#fff}
+  #reader.warm .stage,#reader.warm .vlist{filter:sepia(.35) saturate(1.1) brightness(.97)}
+  #reader.night .stage,#reader.night .vlist{filter:brightness(.62) contrast(.95)}
+  #reader.fitw .pg{overflow-y:auto;display:flex;flex-direction:column;align-items:center;overscroll-behavior:contain}
+  #reader.fitw .pg .paper{margin:auto 0}
+  #reader.fitw .pg .paper{max-width:none;max-height:none}
+  #reader.fitw .pg img{width:100vw;max-width:100vw;max-height:none}
+  #reader.fitw{touch-action:pan-y}
+  .vlist{position:absolute;inset:0;overflow-y:auto;display:none;touch-action:pan-y;overscroll-behavior:contain}
+  #reader.vert .vlist{display:flex;flex-direction:column}
+  .vlist .vp:first-child{margin-top:auto}
+  .vlist .vp:last-child{margin-bottom:auto}
+  #reader.vert .stage{display:none}
+  #reader.vert{touch-action:pan-y}
+  .vlist .vp{display:grid;place-items:center;min-height:60vh;flex:none}
+  .vlist img{display:block;width:100%;max-width:900px;margin:0 auto}
+  #reader:not(.fitw) .vlist img{max-width:min(900px,100vw)}
+</style>
+<div id="reader">
+  <div class="stage" id="stage"></div>
+  <div class="vlist" id="vlist"></div>
+  <button class="fb" id="pLeft" aria-label="Sol sayfa">‹</button>
+  <button class="fb" id="pRight" aria-label="Sağ sayfa">›</button>
+  <div class="bar"><button id="back" aria-label="Geri">‹</button><b id="rTitle"></b><span id="rNum"></span><button id="rDl" aria-label="Kitabı indir" class="sm">⬇</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const LANG_NAMES = {tr:"Turkish",en:"English",de:"German",fr:"French",es:"Spanish",it:"Italian",pt:"Portuguese",ru:"Russian",ar:"Arabic",az:"Azerbaijani",ja:"Japanese",ko:"Korean",zh:"Chinese"};
+let toastT;
+function toast(t, ms=2600){ const el=$("toast"); el.textContent=(typeof T==="function") ? T(t) : t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"), ms); }
+function status(t){ toast(t, 60000); }
+function loadImage(file){
+  return new Promise((res,rej) => { const img=new Image(); img.onload=()=>res(img); img.onerror=()=>rej(new Error("Resim açılamadı")); img.src=URL.createObjectURL(file); });
+}
+function imgToCanvas(img){
+  const c=document.createElement("canvas"); c.width=img.naturalWidth; c.height=img.naturalHeight;
+  c.getContext("2d").drawImage(img,0,0); return c;
+}
+async function pdfToCanvases(file){
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer(), isEvalSupported:false}).promise;
+  const out = [];
+  for (let i=1;i<=pdf.numPages;i++){
+    status(`PDF sayfası hazırlanıyor ${i}/${pdf.numPages}`, i/pdf.numPages);
+    const page = await pdf.getPage(i);
+    const vp = page.getViewport({scale:1.6});
+    const c = document.createElement("canvas"); c.width=vp.width; c.height=vp.height;
+    await page.render({canvasContext:c.getContext("2d"), viewport:vp}).promise;
+    out.push(c);
+  }
+  return out;
+}
+
+// balon içini bul: kenar temiz olduğu sürece dışa doğru büyüt
+function growBubble(octx, W, H, b, bg){
+  const near = (d,i) => Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]) < 70;
+  const clean = (x,y,w,h) => {
+    if (x<0||y<0||x+w>W||y+h>H||w<1||h<1) return false;
+    const d = octx.getImageData(x,y,w,h).data; let ok=0, n=0;
+    for (let i=0;i<d.length;i+=8){ n++; if (near(d,i)) ok++; }
+    return ok/n > 0.93;
+  };
+  let x0=Math.round(b.x), y0=Math.round(b.y), x1=Math.round(b.x+b.w), y1=Math.round(b.y+b.h);
+  const mx=b.w*0.8, my=b.h*0.8; let g;
+  for (g=0; g<mx && clean(x0-1,y0,1,y1-y0); g++) x0--;
+  for (g=0; g<mx && clean(x1,y0,1,y1-y0); g++) x1++;
+  for (g=0; g<my && clean(x0,y0-1,x1-x0,1); g++) y0--;
+  for (g=0; g<my && clean(x0,y1,x1-x0,1); g++) y1++;
+  const ix=(x1-x0)*0.08, iy=(y1-y0)*0.1; // kenardan biraz içeride kal
+  return {x:x0+ix, y:y0+iy, w:(x1-x0)-ix*2, h:(y1-y0)-iy*2, raw:{x0,y0,x1,y1}};
+}
+
+// balonun iç alanını bul: kutunun içindeki zeminden başlayıp sınır çizgisine kadar doldur
+function floodBox(octx, W, H, t, bg){
+  const m = Math.max(t.w, t.h)*1.5;
+  const rx = Math.max(0, Math.floor(t.x-m)), ry = Math.max(0, Math.floor(t.y-m));
+  const rw = Math.min(W, Math.ceil(t.x+t.w+m)) - rx, rh = Math.min(H, Math.ceil(t.y+t.h+m)) - ry;
+  const d = octx.getImageData(rx, ry, rw, rh).data;
+  const near = p => Math.abs(d[p*4]-bg[0])+Math.abs(d[p*4+1]-bg[1])+Math.abs(d[p*4+2]-bg[2]) < 70;
+  const seen = new Uint8Array(rw*rh);
+  const stack = [];
+  // tohum: kutudaki zemin renkli noktalar
+  for (let y=Math.floor(t.y-ry); y<t.y-ry+t.h; y+=3) for (let x=Math.floor(t.x-rx); x<t.x-rx+t.w; x+=3){
+    const p = y*rw+x; if (x>=0&&y>=0&&x<rw&&y<rh && near(p) && !seen[p]){ seen[p]=1; stack.push(p); }
+  }
+  if (!stack.length) return null;
+  let x0=rw, y0=rh, x1=0, y1=0, n=0;
+  const rmin = new Int32Array(rh).fill(rw), rmax = new Int32Array(rh).fill(-1);
+  while (stack.length){
+    const p = stack.pop(); const x = p%rw, y = (p-x)/rw;
+    if (x===0||y===0||x===rw-1||y===rh-1) return null; // dışarı taştı: balon değil
+    if (x<x0)x0=x; if (x>x1)x1=x; if (y<y0)y0=y; if (y>y1)y1=y;
+    if (x<rmin[y]) rmin[y]=x; if (x>rmax[y]) rmax[y]=x;
+    if (++n > 4e6) return null;
+    for (const q of [p-1,p+1,p-rw,p+rw]) if (!seen[q] && near(q)){ seen[q]=1; stack.push(q); }
+  }
+  const spans = [];
+  for (let y=y0;y<=y1;y++) spans.push(rmax[y]>=0 ? [rmin[y]+rx, rmax[y]+rx] : null);
+  return {x0:x0+rx, y0:y0+ry, x1:x1+rx, y1:y1+ry, spans};
+}
+// kutu yazıyı tam kapsamıyorsa: temiz bir çizgiye varana kadar genişlet
+function expandCover(octx, W, H, c, bg, lim, gap){
+  const near = (d,i) => Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]) < 90;
+  const clean = (x,y,w,h) => {
+    if (x<0||y<0||x+w>W||y+h>H||w<1||h<1) return true;
+    const d = octx.getImageData(x,y,w,h).data;
+    for (let i=0;i<d.length;i+=4) if (!near(d,i)) return false;
+    return true;
+  };
+  // tek bir çizgi neredeyse tamamen zeminden farklıysa bu bir çerçeve/kenardır: oraya taşma
+  const line = (x,y,w,h) => {
+    if (x<0||y<0||x+w>W||y+h>H||w<1||h<1) return 0;
+    const d = octx.getImageData(x,y,w,h).data; let run = 0, best = 0;
+    for (let i=0;i<d.length;i+=4){ if (!near(d,i)){ run++; if (run > best) best = run; } else run = 0; }
+    return best / (d.length/4);
+  };
+  let x0=Math.round(c.x), y0=Math.round(c.y), x1=Math.round(c.x+c.w), y1=Math.round(c.y+c.h);
+  // yazının yanındaki resimlere (ikon, emoji) taşmasın: en fazla yaklaşık bir harf kadar büyü
+  const lh = (gap||6)/0.35;
+  const mx = Math.min(c.w*0.25+12, lh*0.8+6), my = Math.min(c.h*0.25+12, lh*0.5+6); let g;
+  const k = Math.max(4, Math.round(gap||6)); // bu kadar boşluk görmeden durma (harf arası boşluklara takılmasın)
+  const go = (bandX, bandY, bw, bh, lx, ly, lw, lh) => !clean(bandX, bandY, bw, bh) && line(lx, ly, lw, lh) < 0.6;
+  // yan çerçeve: yazının üstüne ve altına da uzanan dikey çizgi (harf gövdesi değil)
+  const ey0 = Math.max(0, y0-k), eh = Math.min(H, y1+k) - ey0;
+  for (g=0; g<mx && go(x0-k,y0,k,y1-y0, x0-1,ey0,1,eh); g++) x0--;
+  for (g=0; g<mx && go(x1,y0,k,y1-y0, x1,ey0,1,eh); g++) x1++;
+  for (g=0; g<my && go(x0,y0-k,x1-x0,k, x0,y0-1,x1-x0,1); g++) y0--;
+  for (g=0; g<my && go(x0,y1,x1-x0,k, x0,y1,x1-x0,1); g++) y1++;
+  if (lim){ x0=Math.max(x0,lim.x0+2); y0=Math.max(y0,lim.y0+2); x1=Math.min(x1,lim.x1-2); y1=Math.min(y1,lim.y1-2); }
+  return {x:x0-1, y:y0-1, w:x1-x0+2, h:y1-y0+2};
+}
+
+// ================= ÇEVİRİ MOTORU (site sürümü) =================
+// hiçbir adım sonsuza kadar beklemesin
+const withTO = (p, ms, code) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({code: code || "timeout"}), ms))]);
+function toJpegBlob(canvas, maxSide=1200){
+  const k = Math.min(1, maxSide/Math.max(canvas.width, canvas.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(canvas.width*k); c.height = Math.round(canvas.height*k);
+  c.getContext("2d").drawImage(canvas,0,0,c.width,c.height);
+  return new Promise(r => c.toBlob(b => r({blob:b, k, w:c.width, h:c.height}), "image/jpeg", 0.9));
+}
+const blobB64 = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(",")[1]); f.readAsDataURL(b); });
+
+// yazı kutularını balona/yerine oturt
+function mergeOverlaps(arr){
+  const norm = t => String(t||"").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  arr = arr.filter(a => a && a.translation && norm(a.translation) !== norm(a.text) && !/^\S+\.(com|net|org|app|io|co|tr)\b/i.test(String(a.text||"").trim()));
+  for (let i=0;i<arr.length;i++) for (let j=i+1;j<arr.length;j++){
+    const A = arr[i], B = arr[j];
+    if (A.angle || B.angle || A.vertical || B.vertical) continue;
+    const ix = Math.min(A.x1,B.x1)-Math.max(A.x0,B.x0), iy = Math.min(A.y1,B.y1)-Math.max(A.y0,B.y0);
+    if (ix <= 0 || iy <= 0) continue;
+    const small = Math.min((A.x1-A.x0)*(A.y1-A.y0), (B.x1-B.x0)*(B.y1-B.y0));
+    if (ix*iy < small*0.3) continue;
+    const [F, S2] = A.y0 <= B.y0 ? [A, B] : [B, A];
+    arr[i] = {...A, x0:Math.min(A.x0,B.x0), y0:Math.min(A.y0,B.y0), x1:Math.max(A.x1,B.x1), y1:Math.max(A.y1,B.y1),
+      text:F.text+" "+S2.text, translation:F.translation+" "+S2.translation, lines:(Number(A.lines)||1)+(Number(B.lines)||1),
+      lineH: A.lineH && B.lineH ? (A.lineH+B.lineH)/2 : (A.lineH||B.lineH)};
+    arr.splice(j,1); j = i;
+  }
+  return arr;
+}
+function placeItems(canvas, arr){
+  const W = canvas.width, H = canvas.height, octx = canvas.getContext("2d");
+  arr = mergeOverlaps(arr);
+  const out = [];
+  for (const a of arr){
+    if (!a || !a.translation) continue;
+    let {x0,y0,x1,y1} = a;
+    if (!(x1>x0 && y1>y0)) continue;
+    x0=Math.max(0,x0); y0=Math.max(0,y0); x1=Math.min(W,x1); y1=Math.min(H,y1);
+    const t = {x:x0, y:y0, w:x1-x0, h:y1-y0};
+    if (t.w<3 || t.h<3) continue;
+    const {bg} = sampleColors(octx, W, H, t);
+    let lim = a.bubble ? floodBox(octx, W, H, t, bg) : null;
+    const isVert = !!a.vertical;
+    if (lim && a.bubble === "maybe" && ((lim.x1-lim.x0)*(lim.y1-lim.y0) > t.w*t.h*(isVert ? 16 : 6) || (lim.x1-lim.x0)*(lim.y1-lim.y0) > W*H*0.25)) lim = null;  // büyük panel: balon değil
+    const lh0 = a.lineH || t.h/(Number(a.lines)||1);
+    const m = Math.max(3, lh0*0.25);
+    const cover = a.exact
+      ? {x:Math.max(0,t.x-m), y:Math.max(0,t.y-m), w:Math.min(W,t.x+t.w+m)-Math.max(0,t.x-m), h:Math.min(H,t.y+t.h+m)-Math.max(0,t.y-m)}
+      : expandCover(octx, W, H, t, bg, lim, lh0*0.35);
+    let place = cover, spans = null, room = null;
+    if (lim){
+      spans = {y0: lim.y0, rows: lim.spans};
+      const bw = lim.x1-lim.x0, bh = lim.y1-lim.y0, ix = bw*0.15, iy = bh*0.15;
+      const inner = {x:lim.x0+ix, y:lim.y0+iy, w:bw-ix*2, h:bh-iy*2};
+      if (inner.w > cover.w*0.8 && inner.h > cover.h*0.6) place = inner;
+      const ix2 = bw*0.08, iy2 = bh*0.08;
+      room = {x:lim.x0+ix2, y:lim.y0+iy2, w:bw-ix2*2, h:bh-iy2*2};
+    }
+    if (isVert && place === cover && !CJK.test(String(a.translation)) && cover.w < cover.h*0.8){
+      const nw = Math.min(cover.h*0.8, cover.w*2.2), cx = cover.x + cover.w/2;
+      place = {x:Math.max(0, cx-nw/2), y:cover.y, w:Math.min(W, cx+nw/2)-Math.max(0, cx-nw/2), h:cover.h};
+    }
+    const lines = Number(a.lines)||1;
+    if (a.bold === undefined){
+      const d = octx.getImageData(Math.round(t.x), Math.round(t.y), Math.max(1,Math.round(t.w)), Math.max(1,Math.round(t.h))).data;
+      let ink = 0; for (let i=0;i<d.length;i+=16) if (Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]) > 120) ink++;
+      a.bold = ink / (d.length/16) > 0.2;
+    }
+    const vertical = !!a.vertical || (t.h > t.w*1.6 && /[\u3040-\u30ff\u3400-\u9fff]/.test(String(a.text||"")));
+    out.push({...place, cover, room, angle: Math.abs(a.angle||0) > 3 ? a.angle : 0, cover, spans, lineH: vertical ? null : (a.lineH || t.h/lines), text:String(a.text||""), translation:String(a.translation), fg:hexToRgb(a.color), bold:!!a.bold});
+  }
+  // yan yana yazılar birbirine taşmasın: yazı alanı ve genişleme alanı komşunun yazısına girmesin
+  const clampR = (r, o) => {
+    const k = o.cover;
+    r = {x:Math.max(0,r.x), y:Math.max(0,r.y), w:Math.min(W,r.x+r.w)-Math.max(0,r.x), h:Math.min(H,r.y+r.h)-Math.max(0,r.y)};
+    for (const n of out){
+      if (n === o) continue;
+      const c = n.cover;
+      if (!(r.x < c.x+c.w && c.x < r.x+r.w && r.y < c.y+c.h && c.y < r.y+r.h)) continue;
+      const ox = k.x + k.w/2, oy = k.y + k.h/2, nx = c.x + c.w/2, ny = c.y + c.h/2;
+      if (Math.abs(nx-ox)/(k.w+c.w) >= Math.abs(ny-oy)/(k.h+c.h)){
+        if (nx > ox){ const e = Math.max(k.x+k.w*0.6, c.x-3); r.w = Math.max(1, e - r.x); }
+        else { const a = Math.min(k.x+k.w*0.4, c.x+c.w+3); r.w = Math.max(1, r.x+r.w-a); r.x = a; }
+      } else {
+        if (ny > oy){ const e = Math.max(k.y+k.h*0.6, c.y-3); r.h = Math.max(1, e - r.y); }
+        else { const a = Math.min(k.y+k.h*0.4, c.y+c.h+3); r.h = Math.max(1, r.y+r.h-a); r.y = a; }
+      }
+    }
+    return r;
+  };
+  for (const o of out){
+    const p = clampR({x:o.x, y:o.y, w:o.w, h:o.h}, o);
+    let r = clampR(o.room || {x:o.cover.x - o.cover.w*0.15, y:o.cover.y - o.cover.h*0.1, w:o.cover.w*1.3, h:o.cover.h*1.2}, o);
+    o._p = p; o._r = r;
+  }
+  for (const o of out){
+    Object.assign(o, {x:o._p.x, y:o._p.y, w:o._p.w, h:o._p.h});
+    o.room = (o._r.w*o._r.h > o.w*o.h*1.1) ? o._r : null;
+    delete o._p; delete o._r;
+  }
+  return out;
+}
+
+// --- Akıllı çeviri: kullanıcının kendi Gemini anahtarı ---
+async function geminiPage(canvas, langCode){
+  const key = (S.key||"").trim(); if (!key) throw {code:"no_key"};
+  const {blob, k, w, h} = await toJpegBlob(canvas);
+  const lang = LANG_NAMES[langCode || "tr"];
+  const prompt =
+`You translate text inside images. The attached image is ${w}x${h} pixels.
+Find every piece of readable text (speech balloons, captions, signs, UI text, documents). Group text that belongs together (one sentence, paragraph or speech balloon) into ONE item.
+Translate each into natural ${lang}. Keep it about as short as the original so it fits the same space. Skip text already in ${lang}, page numbers, and sound effects drawn as artwork.
+Answer with JSON only: {"items":[{"box":[x0,y0,x1,y1],"translation":"...","lines":1,"vertical":false,"bubble":true,"bold":false,"color":"#000000"}]}
+${nameList().length ? "Always write these character names exactly like this: " + nameList().map(x => x.a === x.b ? x.a : x.a + " → " + x.b).join(", ") + ".\n" : ""}"box" = tight pixel box around the original text only. "bubble" = text sits inside a speech balloon. "lines" = number of lines of the original text. "vertical" = original is written top-to-bottom. "color" = the text's color. If there is no text, answer {"items":[]}.`;
+  const body = {contents:[{parts:[{text:prompt},{inline_data:{mime_type:"image/jpeg", data: await blobB64(blob)}}]}],
+                generationConfig:{responseMimeType:"application/json", temperature:0.2}};
+  const call = model => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method:"POST", headers:{"Content-Type":"application/json","x-goog-api-key":key}, body:JSON.stringify(body)});
+  let r = await call("gemini-flash-latest");
+  if (r.status===404) r = await call("gemini-2.5-flash");
+  const j = await r.json().catch(()=>({}));
+  if (r.status===429) throw {code:"quota"};
+  if (r.status===400 || r.status===401 || r.status===403) throw {code:"bad_key", message:j.error?.message};
+  if (!r.ok) throw {code:"api", message:j.error?.message || r.status};
+  const txt = (j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");
+  let v; try{ v = JSON.parse(txt); }catch(e){ const m = txt.match(/\{[\s\S]*\}/); v = m ? JSON.parse(m[0]) : {items:[]}; }
+  const arr = (Array.isArray(v) ? v : v.items || []).filter(a => a && Array.isArray(a.box))
+    .map(a => { const [x0,y0,x1,y1] = a.box.map(Number).map(n => n/k); return {...a, x0,y0,x1,y1}; });
+  return placeItems(canvas, arr);
+}
+
+// --- Ücretsiz çeviri: cihazda (Tesseract yazı okuma + Chrome'un yerleşik çevirisi) ---
+const OCR = {en:["eng","en"],"ja-v":["jpn_vert","ja"],ja:["jpn","ja"],ko:["kor","ko"],zh:["chi_sim","zh"],"zh-t":["chi_tra","zh-Hant"],
+             fr:["fra","fr"],de:["deu","de"],es:["spa","es"],ru:["rus","ru"],it:["ita","it"],pt:["por","pt"],ar:["ara","ar"],tr:["tur","tr"]};
+const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+const hasFree = () => !!window.Tesseract;
+const ocrW = {};
+// tek bir yazı okuyucu: telefon belleği yetsin diye diller sırayla yüklenir
+let ocrOne = null, ocrLang = null, ocrQ = Promise.resolve();
+function ocrRun(lang, img, out){
+  const job = ocrQ.then(async () => {
+    if (!ocrOne){ ocrOne = await Tesseract.createWorker(lang, 1); ocrLang = lang; }
+    else if (ocrLang !== lang){ await ocrOne.reinitialize(lang, 1); ocrLang = lang; }
+    return ocrOne.recognize(img, {}, out || {});
+  });
+  ocrQ = job.catch(() => {});
+  return job;
+}
+const trs = {};
+async function getTranslator(src, tgt, gesture){
+  if (!("Translator" in self)) throw {code:"no_free"};
+  const k = src+">"+tgt;
+  if (trs[k]) return trs[k];
+  const av = await withTO(Translator.availability({sourceLanguage:src, targetLanguage:tgt}), 3000);
+  if (av === "unavailable") throw {code:"pair"};
+  if (av !== "available" && !gesture) throw {code:"need_click"};
+  trs[k] = Translator.create({sourceLanguage:src, targetLanguage:tgt}).catch(e => { delete trs[k]; throw e; });
+  return trs[k];
+}
+function paragraphs(data, vertical){
+  const clean = t => { t = (t||"").trim(); return CJK.test(t) ? t.replace(/\s+/g,"") : t.replace(/\s*\n\s*/g," "); };
+  // anlamsız okumaları (çizim, desen) at
+  const junk = t => {
+    const letters = (t.match(/\p{L}/gu)||[]).length, all = t.replace(/\s/g,"").length;
+    if (!all || letters/all < 0.75) return true;
+    if (CJK.test(t)) return false;
+    const toks = t.split(/\s+/).filter(Boolean);
+    const short = toks.filter(w => w.replace(/[^\p{L}]/gu,"").length <= 2).length;
+    return toks.length >= 3 && short/toks.length > 0.45;
+  };
+  const ok = (t, c) => { const n = (t.match(/[\p{L}]/gu)||[]).length; return t && n >= 2 && !junk(t) && (c==null || c >= 60 || (c >= 45 && n >= 4)); };
+  // dikey Japonca: Tesseract'ın paragraflarını kullan
+  if (vertical){
+    const out = [];
+    (data.blocks||[]).forEach(bl => (bl.paragraphs||[]).forEach(p => {
+      const text = clean(p.text); if (!p.bbox || !ok(text, p.confidence)) return;
+      out.push({x0:p.bbox.x0, y0:p.bbox.y0, x1:p.bbox.x1, y1:p.bbox.y1, text, lines:1, vertical:true});
+    }));
+    return out;
+  }
+  // yatay yazı: satırları topla
+  const L = [];
+  (data.blocks||[]).forEach(bl => (bl.paragraphs||[]).forEach(p => (p.lines||[]).forEach(l => {
+    const text = clean(l.text); if (!l.bbox || !ok(text, l.confidence)) return;
+    L.push({x0:l.bbox.x0, y0:l.bbox.y0, x1:l.bbox.x1, y1:l.bbox.y1, text});
+  })));
+  L.sort((a,b) => a.y0 - b.y0);
+  const G = [];
+  for (const l of L){
+    const h = l.y1 - l.y0;
+    const g = G.find(g => {
+      const last = g.items[g.items.length-1], lh = last.y1 - last.y0;
+      const sameSize = Math.abs(h - lh) < 0.35*Math.max(h, lh);
+      const close = l.y0 - last.y1 < 0.75*Math.max(h, lh) && l.y0 >= last.y0;
+      const ov = Math.min(l.x1, last.x1) - Math.max(l.x0, last.x0);
+      const aligned = ov > 0.3*Math.min(l.x1-l.x0, last.x1-last.x0);
+      return sameSize && close && aligned;
+    });
+    if (g) g.items.push(l); else G.push({items:[l]});
+  }
+  return G.map(g => {
+    const it = g.items;
+    const x0 = Math.min(...it.map(i=>i.x0)), y0 = Math.min(...it.map(i=>i.y0));
+    const x1 = Math.max(...it.map(i=>i.x1)), y1 = Math.max(...it.map(i=>i.y1));
+    const lineH = it.reduce((a,i)=>a+(i.y1-i.y0),0)/it.length;
+    const text = it.map(i=>i.text).join(CJK.test(it[0].text) ? "" : " ");
+    return {x0, y0, x1, y1, text, lines:it.length, lineH};
+  });
+}
+// sayfanın yazı türünü kendisi bulur (kitap başına bir kez)
+const DET = new Map();
+const OCR_TO_CODE = {eng:"en", jpn_vert:"ja", jpn:"ja", kor:"ko", chi_sim:"zh"};
+// okumadan önce boyutu ayarla: büyük resmi küçült, küçük resmi büyüt (minik harfler okunsun)
+function shrink(canvas, max, min){
+  const side = Math.max(canvas.width, canvas.height);
+  const k = side > max ? max/side : (min && side < min ? Math.min(3, min/side) : 1);
+  if (k === 1) return {c:canvas, k};
+  const c = document.createElement("canvas"); c.width = Math.round(canvas.width*k); c.height = Math.round(canvas.height*k);
+  c.getContext("2d").drawImage(canvas, 0, 0, c.width, c.height);
+  return {c, k};
+}
+async function detectScript(canvas){
+  const k = Math.min(1, 800/Math.max(canvas.width, canvas.height));
+  const c = document.createElement("canvas"); c.width = Math.round(canvas.width*k); c.height = Math.round(canvas.height*k);
+  c.getContext("2d").drawImage(canvas, 0, 0, c.width, c.height);
+  let best = null;
+  let last = "eng"; try{ last = localStorage.getItem("okuyo_ocr") || "eng"; }catch(e){}
+  const order = [last, ...["eng","jpn_vert","kor","chi_sim"].filter(x => x!==last)];
+  for (const l of order){
+    const {data} = await ocrRun(l, c);
+    const n = (data.text||"").replace(/[\s\W_]/g,"").length;
+    const score = (data.confidence||0) * Math.min(1, n/30);
+    if (!best || score > best.score) best = {l, score};
+    if (data.confidence > 70 && n > 15) break;   // yeterince iyi: diğerlerini deneme
+  }
+  const pick = best ? best.l : "eng";
+  try{ localStorage.setItem("okuyo_ocr", pick); }catch(e){}
+  return pick;
+}
+// Latin yazılı dillerde hangi dil olduğunu tahmin et
+function guessLatin(text){
+  if (/[ğĞşŞİ]/.test(text) || /ı/.test(text.replace(/[A-ZÇÖÜ]/g,""))) return "tr";
+  if (/[ñÑ¿¡]/.test(text)) return "es";
+  if (/[ßäÄ]/.test(text)) return "de";
+  if (/[ãõÃÕ]/.test(text)) return "pt";
+  if (/[àèùâêîôûœÀÈÙÂÊÎÔÛ]/.test(text)) return "fr";
+  const t = " " + text.toLowerCase().replace(/ı/g,"i").replace(/[^\p{L}\s]/gu," ").replace(/\s+/g,"  ") + " ";
+  const W = {en:[" the "," and "," you "," is "," to "," what "],fr:[" le "," la "," et "," vous "," est "," pas "],es:[" el "," que "," y "," es "," no "," por "],
+             de:[" der "," und "," ich "," nicht "," ist "," du "],it:[" il "," che "," non "," sono "," per "," di "],pt:[" que "," não "," você "," é "," um "," uma "],tr:[" bir "," ve "," bu "," ne "," değil "," ben "," deste "," için "," çok "," ile "," kart "," oyun "," sen "]};
+  let best = "en", bs = 0;
+  for (const [l, ws] of Object.entries(W)){ const sc = ws.reduce((a,w)=>a+(t.split(w).length-1),0); if (sc > bs){ bs = sc; best = l; } }
+  return best;
+}
+async function detectLatin(text){
+  const hint = guessLatin(text);
+  if (hint !== "en") return hint;
+  if (self.LanguageDetector){
+    try{ const d = await withTO(LanguageDetector.create(), 3000); const r = await withTO(d.detect(text), 3000); if (r && r[0] && r[0].confidence > 0.5) return r[0].detectedLanguage.split("-")[0]; }catch(e){}
+  }
+  return hint || "en";
+}
+// ücretsiz çeviri: telefonda MyMemory (anahtarsız, kişi başı günlük sınırlı)
+async function myMemory(text, src, tgt){
+  const same = (a, b) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
+  const t = await myMemory1(text, src, tgt);
+  if (same(t, text) && src !== "en" && tgt !== "en"){
+    const en = await myMemory1(text, src, "en");
+    if (!same(en, text)) return myMemory1(en, "en", tgt);
+  }
+  return t;
+}
+async function myMemory1(text, src, tgt){
+  const parts = []; let cur = "";
+  for (const piece of text.split(/(?<=[.!?。！？…])\s*/)){
+    if (new Blob([cur + piece]).size > 450 && cur){ parts.push(cur); cur = piece; } else cur += (cur && !CJK.test(piece) ? " " : "") + piece;
+  }
+  if (cur) parts.push(cur);
+  const out = [];
+  for (const q of parts){
+    const r = await withTO(fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${src}|${tgt}&de=ayselterlik95%40gmail.com`), 20000);
+    const j = await r.json().catch(()=>({}));
+    const t = j.responseData && j.responseData.translatedText || "";
+    if (r.status===429 || /MYMEMORY WARNING|QUOTA/i.test(t)) throw {code:"free_quota"};
+    if (!r.ok || j.responseStatus >= 400) throw {code:"api", message:t || r.status};
+    out.push(t);
+  }
+  return out.join(" ");
+}
+// Google'ın ücretsiz çevirisi: dili kendisi bulur, telefonda/tablette en iyi sonuç
+let GTX_OFF = 0;
+async function gtx(text, tgt, src){
+  if (Date.now() < GTX_OFF) throw {code:"gtx_off"};
+  try{
+    const r = await withTO(fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${src||"auto"}&tl=${tgt}&dt=t&q=${encodeURIComponent(text)}`), 15000);
+    if (!r.ok) throw {code:"api"};
+    const j = await r.json();
+    const t = (j[0]||[]).map(x => x && x[0] || "").join("");
+    if (!t) throw {code:"api"};
+    return {text:t, src:String(j[2]||"").split("-")[0]};
+  }catch(e){ GTX_OFF = Date.now() + 60000; throw e; }   // olmazsa bir dakika diğer servise geç
+}
+// ---- karakter isimleri: her sayfada aynı kalsın ----
+function nameList(){
+  return String(S.names||"").split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => {
+    const [a, b] = l.split(/\s*=\s*/); return {a:(a||"").trim(), b:(b||a||"").trim()};
+  }).filter(x => x.a.length >= 2).sort((x, y) => y.a.length - x.a.length);
+}
+const escRx = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const nameRx = a => new RegExp("(^|[^\\p{L}])(" + escRx(a) + ")(?=$|[^\\p{L}])", "giu");
+// çeviriden önce: isimleri yer tutucuya çevir (çevirmen isimleri bozmasın)
+function namesIn(text){
+  const L = nameList(); if (!L.length) return {text, L:[]};
+  const used = [];
+  L.forEach((x, i) => { const rx = nameRx(x.a); if (rx.test(text)){ text = text.replace(nameRx(x.a), (m, p1) => p1 + "N" + i + "Q"); used.push(i); } });
+  return {text, L, used};
+}
+// çeviriden sonra: yer tutucuları ve kaçan isimleri doğru yazımla değiştir
+function namesOut(t, L){
+  if (!L || !L.length || !t) return t;
+  t = t.replace(/N\s?(\d+)\s?Q/gi, (m, d) => L[+d] ? L[+d].b : m);
+  for (const x of L) if (x.a !== x.b) t = t.replace(nameRx(x.a), (m, p1) => p1 + x.b);
+  return t;
+}
+// bir sayfanın bütün yazılarını tek istekte çevir (dili Google bulur); olmazsa null
+async function gtBatch(texts, tgt){
+  const map = new Map(), uniq = [...new Set(texts.map(t => String(t||"").trim()).filter(Boolean))];
+  if (!uniq.length) return map;
+  const chunks = []; let cur = [], len = 0;
+  for (const t of uniq){ const e = encodeURIComponent(t).length; if (cur.length && len + e > 6000){ chunks.push(cur); cur = []; len = 0; } cur.push(t); len += e + 3; }
+  if (cur.length) chunks.push(cur);
+  for (const ch of chunks){
+    const NI = ch.map(t => namesIn(t));
+    const qs = NI.map(x => "&q=" + encodeURIComponent(x.text)).join("");
+    let j = null;
+    for (let k = 0; k < 2 && !j; k++){
+      try{
+        const r = await withTO(fetch(`https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=${tgt}${qs}`), 20000);
+        if (r.ok) j = await r.json();
+      }catch(e){}
+      if (!j && k === 0) await new Promise(r => setTimeout(r, 1500));
+    }
+    if (!Array.isArray(j)) return map.size ? map : null;
+    ch.forEach((t, i) => {
+      const x = j[i]; if (x == null) return;
+      const tr = Array.isArray(x) ? x[0] : x, src = Array.isArray(x) ? String(x[1]||"").split("-")[0] : "";
+      if (typeof tr === "string") map.set(t, {t:namesOut(tr, NI[i].L), src});
+    });
+  }
+  return map;
+}
+// toplu çeviriden bu yazının sonucu: undefined = bilgi yok, null = zaten hedef dilde, metin = çeviri
+function preT(pre, text, tgt){
+  const e = pre && pre.get(String(text||"").trim()); if (!e) return undefined;
+  if (e.src === tgt && e.t.trim().toLocaleLowerCase() === String(text).trim().toLocaleLowerCase()) return null;
+  const same = e.t.trim().toLocaleLowerCase() === String(text).trim().toLocaleLowerCase();
+  if (same && e.src && e.src !== tgt) return undefined;   // Google çeviremediyse diğer yolla tekrar dene
+  return same ? null : e.t;
+}
+const PENDING_PAIRS = new Set();
+async function trText(text, src, tgt){
+  const ni = namesIn(text);
+  if (!ni.L.length) return trText0(text, src, tgt);
+  return namesOut(await trText0(ni.text, src, tgt), ni.L);
+}
+async function trText0(text, src, tgt){
+  if ("Translator" in self){
+    try{
+      const k = src+">"+tgt;
+      if (!trs[k]){
+        const av = await withTO(Translator.availability({sourceLanguage:src, targetLanguage:tgt}), 3000);
+        if (av === "available") await getTranslator(src, tgt, true);
+        else if (av !== "unavailable") PENDING_PAIRS.add(src + ">" + tgt);
+      }
+      if (trs[k]){
+        const tr = await Promise.race([trs[k], new Promise((_, no) => setTimeout(() => no("slow"), 8000))]);
+        return await withTO(tr.translate(text), 15000);
+      }
+    }catch(e){}
+  }
+  try{ const g = await gtx(text, tgt); if (g.src === tgt) return text; return g.text; }catch(e){}
+  return myMemory(text, src, tgt);   // Chrome çevirisi hazır değilse beklemeden bunu kullan
+}
+// bir yazının dili kesin belli mi? (özel harfler ya da en az 2 tanıdık kelime)
+function strongLatin(text){
+  if (/[ğĞşŞİ]/.test(text) || /ı/.test(text.replace(/[A-ZÇÖÜ]/g,""))) return "tr";
+  if (/[ñÑ¿¡]/.test(text)) return "es";
+  if (/[ßäÄ]/.test(text)) return "de";
+  if (/[ãõÃÕ]/.test(text)) return "pt";
+  if (/[àèùâêîôûœÀÈÙÂÊÎÔÛ]/.test(text)) return "fr";
+  const t = " " + text.toLowerCase().replace(/ı/g,"i").replace(/[^\p{L}'\s]/gu," ").replace(/\s+/g,"  ") + " ";
+  const W = {en:[" the "," and "," you "," is "," to "," what "," i "," it "," this "," that "," we "," me "," my "," your "," are "," have "," can't "," don't "," i'm "," it's "," for "," of "," in "," on "," be "," was "," not "," no "," why "," how "," here "," there "," he "," she "," they "," just "," all "," can "," will "," do "," so "," back "," come "," came "," get "," go "," let's "],
+             tr:[" bir "," ve "," bu "," ne "," değil "," ben "," için "," çok "," ile "," sen "," mi "," da "," de "," ama "," şu "," var "," yok "]};
+  let best = null, bs = 0;
+  for (const [l, ws] of Object.entries(W)){ const sc = ws.reduce((a,w)=>a+(t.split(w).length-1),0); if (sc > bs){ bs = sc; best = l; } }
+  const nw = t.trim().split(/\s+/).filter(Boolean).length;
+  return bs >= 2 || (bs >= 1 && nw <= 4) ? best : null;
+}
+const LAT_OCR = {tr:"tur", fr:"fra", de:"deu", es:"spa", it:"ita", pt:"por", ru:"rus"};
+
+// ===== PaddleOCR (tarayıcıda, ücretsiz, çok dilli) =====
+const PP_URL = "https://cdn.jsdelivr.net/npm/ppu-paddle-ocr@6.12.0/web/index.js/+esm";
+let ppMod = null; const ppSvcs = {};
+function paddle(model){
+  model = model || "V6_SMALL_MODEL";   // Japonca/Çince/Latin; küçük model Japoncayı okuyamıyordu
+  if (!ppSvcs[model]) ppSvcs[model] = (async () => {
+    ppMod = ppMod || await withTO(import(PP_URL), 60000);
+    // ana okuyucu: yazının yerini küçük model (daha isabetli), okumayı büyük model (Japonca dahil) yapar
+    const mo = model === "V6_SMALL_MODEL" ? {...ppMod.V6_SMALL_MODEL, detection: ppMod.V6_TINY_MODEL.detection} : ppMod[model];
+    const sv = new ppMod.PaddleOcrService({model: mo}); await withTO(sv.initialize(), 120000); return sv;
+  })().catch(e => { delete ppSvcs[model]; throw e; });
+  return ppSvcs[model];
+}
+// bir yazının dilini harflerinden bul
+function scriptLang(t){
+  if (/[\u3040-\u30ff]/.test(t)) return "ja";
+  if (/[\uac00-\ud7af]/.test(t)) return "ko";
+  if (/[\u4e00-\u9fff]/.test(t)) return "zh";
+  if (/[\u0400-\u04ff]/.test(t)) return "ru";
+  if (/[\u0600-\u06ff]/.test(t)) return "ar";
+  return null;
+}
+const nLetters = t => (String(t||"").match(/\p{L}/gu)||[]).length;
+// satırları paragraflara topla (yatay ve dikey)
+function groupLines(L){
+  const hor = L.filter(l => !l.vert).sort((a,b) => a.y0 - b.y0);
+  const G = [];
+  for (const l of hor){
+    const h = l.y1 - l.y0;
+    const g = G.find(g => {
+      if (g.vert) return false;
+      const last = g[g.length-1], lh = last.y1 - last.y0;
+      const ov = Math.min(l.x1, last.x1) - Math.max(l.x0, last.x0);
+      return Math.abs(h - lh) < 0.45*Math.max(h, lh) && l.y0 - last.y1 < 0.8*Math.max(h, lh) && l.y0 >= last.y0
+        && ov > 0.25*Math.min(l.x1-l.x0, last.x1-last.x0);
+    });
+    if (g) g.push(l); else G.push([l]);
+  }
+  // dikey sütunlar (Japonca manga): sağdan sola, yan yana olanlar bir balon
+  const ver = L.filter(l => l.vert).sort((a,b) => b.x1 - a.x1);
+  for (const l of ver){
+    const w = l.x1 - l.x0;
+    const g = G.find(g => g.vert && (() => { const last = g[g.length-1];
+      const yo = Math.min(l.y1, last.y1) - Math.max(l.y0, last.y0);
+      return last.x0 - l.x1 < 1.2*w && last.x0 - l.x1 > -0.5*w && yo > 0.3*Math.min(l.y1-l.y0, last.y1-last.y0); })());
+    if (g) g.push(l); else { const n = [l]; n.vert = true; G.push(n); }
+  }
+  return G.map(it => {
+    const x0 = Math.min(...it.map(i=>i.x0)), y0 = Math.min(...it.map(i=>i.y0)), x1 = Math.max(...it.map(i=>i.x1)), y1 = Math.max(...it.map(i=>i.y1));
+    const text = it.map(i => i.text).join(CJK.test(it[0].text) ? "" : " ");
+    const lineH = it.vert ? null : it.reduce((a,i)=>a+(i.y1-i.y0),0)/it.length;
+    return {x0, y0, x1, y1, text, lines: it.length, lineH, vertical: !!it.vert};
+  });
+}
+// dikey yazı: sütunları bul, her sütunun harflerini yan yana dizip okut
+async function readVertical(sv, canvas, bx){
+  const W = canvas.width, H = canvas.height;
+  const x = Math.max(0, Math.floor(bx.x0)-2), y = Math.max(0, Math.floor(bx.y0)-2);
+  const w = Math.min(W, Math.ceil(bx.x1)+2) - x, h = Math.min(H, Math.ceil(bx.y1)+2) - y;
+  if (w < 8 || h < 16) return [];
+  const d = canvas.getContext("2d").getImageData(x, y, w, h).data;
+  const lum = new Uint8Array(w*h); const hist = new Uint32Array(256);
+  for (let i=0;i<w*h;i++){ const v = (d[i*4]*3 + d[i*4+1]*6 + d[i*4+2]) / 10 | 0; lum[i] = v; hist[v]++; }
+  let acc = 0, med = 0; for (; med<256; med++){ acc += hist[med]; if (acc >= w*h/2) break; }
+  const ink = new Uint8Array(w*h);
+  for (let i=0;i<w*h;i++) ink[i] = med > 128 ? lum[i] < med-90 : lum[i] > med+90;
+  // kutunun kenarına değen çizgiler balon çerçevesidir, yazı değil: sil
+  const st0 = [];
+  for (let xx=0;xx<w;xx++){ st0.push(xx, (h-1)*w+xx); } for (let yy=0;yy<h;yy++){ st0.push(yy*w, yy*w+w-1); }
+  while (st0.length){ const q = st0.pop(); if (!ink[q]) continue; ink[q] = 0; const qx = q%w;
+    if (qx>0) st0.push(q-1); if (qx<w-1) st0.push(q+1); if (q>=w) st0.push(q-w); if (q<w*(h-1)) st0.push(q+w); }
+  const colCnt = new Uint32Array(w);
+  for (let yy=0;yy<h;yy++) for (let xx=0;xx<w;xx++) if (ink[yy*w+xx]) colCnt[xx]++;
+  let runs = [], st = -1;
+  for (let xx=0; xx<=w; xx++){ const on = xx<w && colCnt[xx] >= 2; if (on && st<0) st = xx; if (!on && st>=0){ runs.push([st, xx]); st = -1; } }
+  for (let i=1;i<runs.length;i++) if (runs[i][0]-runs[i-1][1] <= 2){ runs[i-1][1] = runs[i][1]; runs.splice(i,1); i--; }
+  const maxW = Math.max(0, ...runs.map(r => r[1]-r[0]));
+  runs = runs.filter(r => r[1]-r[0] >= maxW*0.5);
+  const cols = [];
+  for (const [a, b] of runs.sort((p,q) => q[0]-p[0])){   // sağdan sola
+    const cw = b - a, rows = [];
+    for (let yy=0;yy<h;yy++){ let c = 0; for (let xx=a;xx<b;xx++) c += ink[yy*w+xx]; rows.push(c > 0); }
+    const seg = []; let s0 = -1;
+    for (let yy=0; yy<=h; yy++){ const on = yy<h && rows[yy]; if (on && s0<0) s0 = yy; if (!on && s0>=0){ seg.push([s0, yy]); s0 = -1; } }
+    const cells = []; let cur = null;
+    for (const sg of seg){
+      if (!cur){ cur = [...sg]; continue; }
+      if (cur[1]-cur[0] < 0.7*cw || sg[0]-cur[1] < 0.06*cw) cur[1] = sg[1]; else { cells.push(cur); cur = [...sg]; }
+    }
+    if (cur) cells.push(cur);
+    if (!cells.length) continue;
+    const top = cells[0][0], bot = cells[cells.length-1][1];
+    if (bot - top < cw*1.2 && cells.length < 2) continue;
+    // harfleri yan yana diz
+    const s = Math.max(cw, 24), pad = Math.round(s*0.3), gap = Math.round(s*0.12);
+    const st2 = document.createElement("canvas");
+    st2.width = pad*2 + cells.length*(s+gap); st2.height = s + pad*2;
+    const sc = st2.getContext("2d");
+    sc.fillStyle = `rgb(${d[0]},${d[1]},${d[2]})`; sc.fillStyle = med > 128 ? "#fff" : "#000"; sc.fillRect(0,0,st2.width,st2.height);
+    cells.forEach((c, i) => {
+      const ch = c[1]-c[0], k = Math.min(s/cw, s/Math.max(ch, 1), 2);
+      const dw = cw*k, dh = ch*k;
+      sc.drawImage(canvas, x+a, y+c[0], cw, ch, pad + i*(s+gap) + (s-dw)/2, pad + (s-dh)/2, dw, dh);
+    });
+    const r = await sv.recognize(st2, {flatten:true});
+    const text = (r.results||[]).map(q => q.text).join("").replace(/\s+/g, "");
+    if (CJK.test(text) && nLetters(text) >= Math.min(2, cells.length)) cols.push({x0:x+a, y0:y+top, x1:x+b, y1:y+bot, text, vert:true});
+  }
+  return cols;
+}
+// Korece / Rusça gibi ana modelin okuyamadığı yazılar için yedek modeller
+async function rereadOther(canvas, boxes){
+  for (const [model, rx] of [["V5_KOREAN_MOBILE_MODEL", /[\uac00-\ud7af]/g], ["V5_CYRILLIC_MOBILE_MODEL", /[\u0400-\u04ff]/g]]){
+    const todo = boxes.filter(b => !b.done);
+    if (!todo.length) return;
+    let sv; try{ sv = await paddle(model); }catch(e){ return; }
+    const res = await sv.recognizeBoxes(canvas, todo.map(b => ({x:b.x0, y:b.y0, width:b.x1-b.x0, height:b.y1-b.y0})));
+    res.forEach((q, i) => { const t = (q && q.text || "").trim(); if ((t.match(rx)||[]).length >= 2 && q.confidence >= 0.6){ todo[i].text = t; todo[i].done = true; } });
+  }
+}
+// okuyucu aynı anda tek sayfa okuyabilir: sıraya koy
+let ppQ = Promise.resolve();
+const ppLock = fn => { const j = ppQ.then(fn); ppQ = j.catch(() => {}); return j; };
+async function paddleRead(canvas){
+  const sv = await paddle();
+  const sm = shrink(canvas, 1600, 1200);
+  const r = await sv.recognize(sm.c, {flatten:true});
+  const k = sm.k;
+  const L = [], vertQ = [], otherQ = [];
+  for (const x of (r.results||[])){
+    if (!x || !x.box) continue;
+    const bx = x.box, q = {x0:bx.x/k, y0:bx.y/k, x1:(bx.x+bx.width)/k, y1:(bx.y+bx.height)/k, text:String(x.text||"").trim(), conf:x.confidence||0};
+    const bw = q.x1-q.x0, bh = q.y1-q.y0, n = nLetters(q.text);
+    if (bw < 6 || bh < 6) continue;
+    const tall = bh > bw*1.3;
+    // dikey sütun ya da okunamamış balon: harfleri yan yana dizerek yeniden oku
+    if ((tall && (CJK.test(q.text) || n < 3 || q.conf < 0.85)) || (n === 0 && bw > 20 && bh > 20 && bh > bw*0.6)){ vertQ.push(q); continue; }
+    // yatay ama harf sayısı kutuya göre çok az: başka alfabe (Korece, Rusça) olabilir
+    if (!scriptLang(q.text) && n < 0.35*(bw/bh) && bw/bh > 1.5){ otherQ.push(q); continue; }
+    if ((q.conf < 0.45 && n < 4) || n < 2) continue;
+    L.push(q);
+  }
+  // dikey kutuları biraz genişlet (harfler kenara değmesin), üst üste binenleri birleştir
+  const VR = vertQ.map(q => { const bw = q.x1-q.x0, bh = q.y1-q.y0, pd = bh > bw*1.3 ? 0.4*bw : 2; return {x0:q.x0-pd, y0:q.y0-pd, x1:q.x1+pd, y1:q.y1+pd}; });
+  for (let i=0;i<VR.length;i++) for (let j=i+1;j<VR.length;j++){
+    const A = VR[i], B = VR[j];
+    if (A.x0 < B.x1 && B.x0 < A.x1 && A.y0 < B.y1 && B.y0 < A.y1){
+      A.x0 = Math.min(A.x0,B.x0); A.y0 = Math.min(A.y0,B.y0); A.x1 = Math.max(A.x1,B.x1); A.y1 = Math.max(A.y1,B.y1); VR.splice(j,1); j = i;
+    }
+  }
+  for (const q of VR) L.push(...await readVertical(sv, canvas, q));
+  if (otherQ.length){ await rereadOther(canvas, otherQ); otherQ.filter(q => q.done).forEach(q => L.push(q)); }
+  return L;
+}
+async function paddlePage(canvas, b){
+  const L = await ppLock(() => withTO(paddleRead(canvas), 90000));
+  const paras = groupLines(L);
+  if (!paras.length) return [];
+  // sayfanın dili: tek bir yazı değil, çoğunluk
+  const votes = {};
+  for (const p of paras){ if (scriptLang(p.text)) continue; const g = strongLatin(p.text); if (g) votes[g] = (votes[g]||0) + p.text.length; }
+  let pageLatin = Object.keys(votes).sort((a,c) => votes[c]-votes[a])[0];
+  if (!pageLatin){ const lt = paras.filter(p => !scriptLang(p.text)).map(p => p.text).join(" "); pageLatin = lt ? await detectLatin(lt) : "en"; }
+  const arr = [];
+  const pre = await gtBatch(paras.map(p => p.text), b.lang).catch(() => null); let fails = 0;
+  await Promise.all(paras.map(async p => {
+    const pv = preT(pre, p.text, b.lang);
+    if (pv === null) return;
+    if (pv !== undefined){ arr.push({...p, translation:pv.trim(), bubble:"maybe", exact:true}); return; }
+    const sure = scriptLang(p.text) || strongLatin(p.text);
+    const src = sure || pageLatin;
+    if (src === b.lang && sure) return;
+    let t = "";
+    if (src === b.lang){ try{ const g = await gtx(p.text, b.lang); if (g.src !== b.lang) t = g.text; }catch(e){} }
+    else
+    try{
+      { t = await trText(p.text, src, b.lang);
+      if (t && t.trim().toLocaleLowerCase() === p.text.trim().toLocaleLowerCase() && src !== "en") t = await trText(p.text, "en", b.lang); }
+    }catch(e){ if (e && e.code === "free_quota") throw e; fails++; return; }
+    if (t && t.trim() && t.trim().toLocaleLowerCase() !== p.text.trim().toLocaleLowerCase())
+      arr.push({...p, translation:t.trim(), bubble:"maybe", exact:true});
+  }));
+  if (!arr.length && fails) throw {code:"tr_fail"};
+  return placeItems(canvas, arr);
+}
+async function freePage(canvas, b, ocrOver){
+  if (!ocrOver){
+    try{ return await paddlePage(canvas, b); }
+    catch(e){ if (e && e.code && e.code !== "timeout") throw e; console.warn("PaddleOCR olmadı, Tesseract'a geçiliyor", e); }
+  }
+  if (!hasFree()) throw {code:"no_free"};
+  if (!b.ocr){ // yazı türünü (Latin / Japonca / Korece / Çince) bir kez bul
+    if (!DET.has(b.id)) DET.set(b.id, detectScript(canvas));
+    b.ocr = await DET.get(b.id); saveBook(b);
+  }
+  const ocrL = ocrOver || b.ocr;
+  const sm = shrink(canvas, 1400, 1600);
+  const {data} = await ocrRun(ocrL, sm.c, {blocks:true, text:true});
+  const paras = paragraphs(data, ocrL === "jpn_vert").map(p => ({...p, x0:p.x0/sm.k, y0:p.y0/sm.k, x1:p.x1/sm.k, y1:p.y1/sm.k, lineH:p.lineH ? p.lineH/sm.k : null}))
+    .filter(p => (p.y1-p.y0)/p.lines > canvas.height*0.008);
+  if (!paras.length) return [];
+  // dil: her sayfa ve her yazı için ayrı bulunur (bir kitapta farklı diller olabilir)
+  const cjk = OCR_TO_CODE[ocrL] && OCR_TO_CODE[ocrL] !== "en" ? OCR_TO_CODE[ocrL] : null;
+  let pageLang = cjk;
+  if (!pageLang){
+    pageLang = await detectLatin(paras.map(p => p.text).join(" "));
+    if (!ocrOver && ocrL === "eng" && LAT_OCR[pageLang]) return freePage(canvas, b, LAT_OCR[pageLang]);  // Türkçe harfler doğru okunsun
+  }
+  const arr = [];
+  const pre = await gtBatch(paras.map(p => p.text), b.lang).catch(() => null); let fails = 0;
+  await Promise.all(paras.map(async p => {
+    const pv = preT(pre, p.text, b.lang);
+    if (pv === null) return;
+    if (pv !== undefined){ arr.push({...p, translation:pv.trim(), bubble:"maybe", exact:true}); return; }
+    const src = cjk || strongLatin(p.text) || pageLang;
+    if (src === b.lang) return;
+    let t = "";
+    try{ t = await trText(p.text, src, b.lang); }catch(e){ if (e && e.code === "free_quota") throw e; fails++; return; }
+    if (t && t.trim() && t.trim().toLocaleLowerCase() !== p.text.trim().toLocaleLowerCase())
+      arr.push({...p, translation:t.trim(), bubble:"maybe", exact:true});
+  }));
+  if (!arr.length && fails) throw {code:"tr_fail"};
+  return placeItems(canvas, arr);
+}
+
+// ===== Android uygulaması: telefonun içinde hızlı yazı okuma ve çeviri (ML Kit) =====
+const NATIVE = window.OkuyoNative || null;
+const NBQ = {};
+window.__nb = (id, r) => { const q = NBQ[id]; if (!q) return; delete NBQ[id]; (r && r.error) ? q.no(r) : q.ok(r); };
+const nbT = (ms, m, ...a) => withTO(nb(m, ...a), ms);
+const nb = (m, ...a) => new Promise((ok, no) => { const id = Math.random().toString(36).slice(2); NBQ[id] = {ok, no}; try{ NATIVE[m](id, ...a); }catch(e){ delete NBQ[id]; no(e); } });
+const SCRIPT_RX = {latin:/[A-Za-zÀ-ɏ]/g, japanese:/[\u3040-\u30ff]/g, korean:/[\uac00-\ud7af]/g, chinese:/[\u4e00-\u9fff]/g};
+const SCRIPT_CODE = {japanese:"ja", korean:"ko", chinese:"zh"};
+const NDET = new Map();
+async function nativePage(canvas, b){
+  const sm = shrink(canvas, 2200, 1800);
+  const b64 = sm.c.toDataURL("image/jpeg", 0.92).split(",")[1];
+  if (!b.nscript){
+    if (!NDET.has(b.id)) NDET.set(b.id, (async () => {
+    let best = null;
+    for (const sc of ["latin","japanese","korean","chinese"]){
+      const r = await nbT(30000, "ocr", b64, sc);
+      const txt = (r.blocks||[]).map(x => x.text).join("");
+      let n = (txt.match(SCRIPT_RX[sc])||[]).length;
+      if (sc === "japanese") n += (txt.match(SCRIPT_RX.chinese)||[]).length * 0.5;
+      if (sc === "chinese") n -= (txt.match(SCRIPT_RX.japanese)||[]).length * 2;   // kana varsa Japoncadır
+      if (!best || n > best.n) best = {sc, n};
+    }
+    return best && best.n > 0 ? best.sc : "latin";
+    })());
+    b.nscript = await NDET.get(b.id); saveBook(b);
+  }
+  const r = await nbT(30000, "ocr", b64, b.nscript);
+  const blocks = (r.blocks||[]).filter(x => (x.text.match(/[\p{L}]/gu)||[]).length >= 2);
+  if (!blocks.length) return [];
+  const ident = async t => { try{ const r = await nbT(5000, "identify", t.slice(0, 600)); return r.lang && r.lang !== "und" ? r.lang.split("-")[0] : null; }catch(e){ return null; } };
+  const cjk = SCRIPT_CODE[b.nscript] || null;
+  const allText = blocks.map(x => x.text).join(" ");
+  const pageLang = cjk || strongLatin(allText) || await ident(allText) || guessLatin(allText) || "en";
+  const k = sm.k, arr = [];
+  const pre = await gtBatch(blocks.map(x => x.text.replace(/\s*\n\s*/g, CJK.test(x.text) ? "" : " ")), b.lang).catch(() => null);
+  await Promise.all(blocks.map(async x => {
+    const lines = x.lines && x.lines.length ? x.lines : [x];
+    const l0 = lines[0];
+    const vertical = b.nscript !== "latin" && (l0.y1-l0.y0) > (l0.x1-l0.x0) * 1.5;
+    const lineH = vertical ? null : lines.reduce((a,l) => a + (l.y1-l.y0), 0) / lines.length / k;
+    const text = x.text.replace(/\s*\n\s*/g, CJK.test(x.text) ? "" : " ");
+    const pv = preT(pre, text, b.lang);
+    if (pv === null) return;
+    const src = pv !== undefined ? b.lang+"_" : (cjk || strongLatin(text) || (text.length >= 20 ? await ident(text) : null) || pageLang);
+    let t = pv;
+    if (pv !== undefined){}
+    else
+    if (src === b.lang){
+      if (cjk || strongLatin(text)) return;
+      try{ const g = await gtx(text, b.lang); if (g.src === b.lang) return; t = g.text; }catch(e){ return; }
+    } else {
+      try{ t = (await nbT(20000, "translate", text, src, b.lang)).text; }
+      catch(e){
+        try{ t = (await gtx(text, b.lang)).text; }
+        catch(e2){ try{ t = await myMemory(text, src, b.lang); }catch(e3){ if (e3 && e3.code === "free_quota") throw e3; return; } }
+      }
+    }
+    const angle = lines.reduce((a,l) => a + (l.angle||0), 0) / lines.length;
+    if (t && t.trim() && t.trim().toLocaleLowerCase() !== text.trim().toLocaleLowerCase()) arr.push({angle, x0:x.x0/k, y0:x.y0/k, x1:x.x1/k, y1:x.y1/k, text, lines:lines.length, lineH, vertical, translation:t.trim(), bubble:"maybe", exact:true});
+  }));
+  return placeItems(canvas, arr);
+}
+
+let warned = false;
+async function translatePage(canvas, b){
+  if (S.engine === "smart" && (S.key||"").trim()){
+    try{ return await geminiPage(canvas, b.lang); }
+    catch(e){
+      if (e && e.code === "quota" && hasFree()){
+        if (!warned){ warned = true; toast("Gemini'nin günlük sınırı doldu, ücretsiz çeviriye geçildi", 4000); }
+        return NATIVE ? nativePage(canvas, b) : freePage(canvas, b);
+      }
+      throw e;
+    }
+  }
+  if (NATIVE){
+    try{ return await withTO(nativePage(canvas, b), 120000); }
+    catch(e){ if (e && e.code === "free_quota") throw e; console.warn("uygulama okuyucusu olmadı, web okuyucusuna geçiliyor", e); }
+  }
+  return freePage(canvas, b);
+}
+// renk örnekleme
+function sampleColors(ctx, W, H, b){
+  const pad = 3;
+  const x0 = Math.max(0, Math.floor(b.x-pad)), y0 = Math.max(0, Math.floor(b.y-pad));
+  const x1 = Math.min(W-1, Math.ceil(b.x+b.w+pad)), y1 = Math.min(H-1, Math.ceil(b.y+b.h+pad));
+  const w = x1-x0+1, h = y1-y0+1;
+  if (w<2||h<2) return {bg:[255,255,255], fg:[0,0,0]};
+  const d = ctx.getImageData(x0, y0, w, h).data;
+  const border = [];
+  const px = (x,y) => { const i=(y*w+x)*4; return [d[i],d[i+1],d[i+2]]; };
+  for (let x=0;x<w;x+=2){ border.push(px(x,0)); border.push(px(x,h-1)); }
+  for (let y=0;y<h;y+=2){ border.push(px(0,y)); border.push(px(w-1,y)); }
+  // en yaygın renk (yazı pikselleri azınlıkta kalır)
+  const cnt = new Map();
+  for (let y=0;y<h;y+=2) for (let x=0;x<w;x+=2){
+    const q = px(x,y), k = ((q[0]>>4)<<8)|((q[1]>>4)<<4)|(q[2]>>4);
+    let e = cnt.get(k); if (!e){ e = [0,0,0,0]; cnt.set(k,e); }
+    e[0]++; e[1]+=q[0]; e[2]+=q[1]; e[3]+=q[2];
+  }
+  let top = null; for (const e of cnt.values()) if (!top || e[0] > top[0]) top = e;
+  const bg = top ? [top[1]/top[0], top[2]/top[0], top[3]/top[0]].map(Math.round) : [255,255,255];
+  let sum=[0,0,0], n=0;
+  for (let y=0;y<h;y+=2) for (let x=0;x<w;x+=2){
+    const p = px(x,y);
+    const dist = Math.abs(p[0]-bg[0])+Math.abs(p[1]-bg[1])+Math.abs(p[2]-bg[2]);
+    if (dist>150){ sum[0]+=p[0]; sum[1]+=p[1]; sum[2]+=p[2]; n++; }
+  }
+  let fg = n ? sum.map(s=>Math.round(s/n)) : null;
+  if (!fg){ const lum = bg[0]*.3+bg[1]*.59+bg[2]*.11; fg = lum>140?[20,20,20]:[250,250,250]; }
+  return {bg, fg};
+}
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+function hexToRgb(h){
+  if (!h || typeof h!=="string") return null;
+  const m = h.replace("#","").match(/^([0-9a-f]{6})$/i);
+  if (!m) return null;
+  const v = parseInt(m[1],16);
+  return [(v>>16)&255,(v>>8)&255,v&255];
+}
+
+// yazıyı kutuya sığdır
+const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
+function wrapLines(ctx, text, maxW, noSplit){
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines = []; let line = "";
+  for (let w of words){
+    // tek kelime çok uzunsa harf harf böl
+    while (!noSplit && ctx.measureText(w).width > maxW && w.length>1){
+      let k = w.length-1;
+      while (k>1 && ctx.measureText(w.slice(0,k)+"-").width > maxW) k--;
+      if (line){ lines.push(line); line=""; }
+      lines.push(w.slice(0,k)+"-"); w = w.slice(k);
+    }
+    const t = line ? line+" "+w : w;
+    if (ctx.measureText(t).width <= maxW) line = t;
+    else { if (line) lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function fitIn(ctx, text, b, bold, maxSize, minSize){
+  const pad = Math.max(2, Math.min(b.w, b.h)*0.06);
+  const w = b.w-pad*2, h = b.h-pad*2;
+  if (w<4||h<4) return null;
+  const rtl = RTL.test(text), fam = rtl ? `"Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, system-ui, sans-serif` : `system-ui, "Segoe UI", Roboto, sans-serif`;
+  for (const noSplit of [true, false])   // önce kelimeleri bölmeden dene, sadece hiç sığmazsa böl
+  for (let size = Math.max(minSize, Math.min(maxSize||h, h)); size >= minSize; size -= Math.max(0.5, size*0.06)){
+    ctx.font = `${bold?"700":"500"} ${size}px ${fam}`;
+    const lh = size*(rtl ? 1.3 : 1.15);
+    const lines = wrapLines(ctx, text, w, noSplit);
+    if (lines.length*lh <= h && lines.every(l => ctx.measureText(l).width <= w+0.5)) return {size, lh, lines, rtl};
+  }
+  return null;
+}
+function drawFitted(ctx, text, b, color, bold, maxSize, outline, room){
+  const H0 = Math.min(b.h, maxSize||b.h);
+  const ok = s => s && s.size >= Math.max(9, H0*0.5);
+  let box = b, f = fitIn(ctx, text, b, bold, maxSize, Math.max(9, H0*0.5));
+  if (!ok(f) && room){ const g = fitIn(ctx, text, room, bold, maxSize, 8); if (g){ f = g; box = room; } }
+  if (!f) f = fitIn(ctx, text, b, bold, maxSize, 6);
+  if (!f){ // hiç sığmıyorsa en küçük boyutta yaz ama alanın dışına taşma
+    box = room || b;
+    ctx.font = `${bold?"700":"500"} 6px system-ui, sans-serif`;
+    f = {size:6, lh:7, lines:wrapLines(ctx, text, Math.max(4, box.w-4)), rtl:RTL.test(text)};
+  }
+  b = box; let size = f.size; const lines = f.lines;
+  const mg = size*0.5;
+  ctx.save(); ctx.beginPath(); ctx.rect(b.x-mg, b.y-mg, b.w+mg*2, b.h+mg*2); ctx.clip();
+  ctx.direction = f.rtl ? "rtl" : "ltr";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  const lh = f.lh;
+  const startY = b.y + b.h/2 - (lines.length-1)*lh/2;
+  if (outline){ // zor zeminde okunaklı olsun diye kenar çizgisi
+    ctx.strokeStyle = outline; ctx.lineWidth = Math.max(2, size*0.18);
+    lines.forEach((l,i) => ctx.strokeText(l, b.x+b.w/2, startY+i*lh));
+  }
+  ctx.fillStyle = color;
+  lines.forEach((l,i) => ctx.fillText(l, b.x+b.w/2, startY+i*lh));
+  ctx.restore();
+}
+const lum = c => c[0]*.3+c[1]*.59+c[2]*.11;
+function roundRect(ctx, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+
+
+// ---------- çizim ----------
+// eski yazıyı kutu bırakmadan sil: sadece yazı piksellerini çevredeki zeminle doldur
+function inpaint(ctx, c, bg, lineH, fg){
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  const x0 = Math.max(0, Math.floor(c.x)), y0 = Math.max(0, Math.floor(c.y));
+  const x1 = Math.min(W, Math.ceil(c.x+c.w)), y1 = Math.min(H, Math.ceil(c.y+c.h));
+  const w = x1-x0, h = y1-y0; if (w<2 || h<2) return;
+  const img = ctx.getImageData(x0, y0, w, h), d = img.data;
+  // yazı pikselleri: zeminden belirgin farklı olanlar
+  const ink = new Uint8Array(w*h);
+  for (let i=0, p=0; p<w*h; p++, i+=4){
+    const df = Math.abs(d[i]-bg[0]) + Math.abs(d[i+1]-bg[1]) + Math.abs(d[i+2]-bg[2]);
+    if (df > 30){
+      // zemindeki desen (nokta, çizgi) yazı değildir: yazı rengine daha yakın olanları al
+      if (fg){ const dt = Math.abs(d[i]-fg[0]) + Math.abs(d[i+1]-fg[1]) + Math.abs(d[i+2]-fg[2]); if (dt < df) ink[p] = 1; }
+      else ink[p] = 1;
+    }
+  }
+  // kenar yumuşaklığını da almak için genişlet (büyük yazıda daha fazla)
+  const R = Math.max(3, Math.min(9, Math.round((lineH||20)*0.15)));
+  const m = new Uint8Array(w*h);
+  for (let y=0;y<h;y++) for (let x=0;x<w;x++){
+    if (!ink[y*w+x]) continue;
+    for (let dy=-R;dy<=R;dy++) for (let dx=-R;dx<=R;dx++){
+      const xx=x+dx, yy=y+dy; if (xx>=0&&yy>=0&&xx<w&&yy<h) m[yy*w+xx] = 1;
+    }
+  }
+  // kenara değen yazı dışı alanları (çizgiler, karakterler) bozma: kutunun dış çerçevesi korunur
+  const L = new Int32Array(w*h), Rr = new Int32Array(w*h), U = new Int32Array(w*h), Dn = new Int32Array(w*h);
+  for (let y=0;y<h;y++){ let last=-1; for (let x=0;x<w;x++){ if (!m[y*w+x]) last=x; L[y*w+x]=last; } last=-1; for (let x=w-1;x>=0;x--){ if (!m[y*w+x]) last=x; Rr[y*w+x]=last; } }
+  for (let x=0;x<w;x++){ let last=-1; for (let y=0;y<h;y++){ if (!m[y*w+x]) last=y; U[y*w+x]=last; } last=-1; for (let y=h-1;y>=0;y--){ if (!m[y*w+x]) last=y; Dn[y*w+x]=last; } }
+  const src = new Uint8ClampedArray(d);
+  for (let y=0;y<h;y++) for (let x=0;x<w;x++){
+    const p = y*w+x; if (!m[p]) continue;
+    let r=0,g=0,b=0,ws=0;
+    const add = (xx,yy,dist) => { const q=(yy*w+xx)*4, wt=1/dist; r+=src[q]*wt; g+=src[q+1]*wt; b+=src[q+2]*wt; ws+=wt; };
+    if (L[p]>=0) add(L[p], y, x-L[p]); if (Rr[p]>=0) add(Rr[p], y, Rr[p]-x);
+    if (U[p]>=0) add(x, U[p], y-U[p]); if (Dn[p]>=0) add(x, Dn[p], Dn[p]-y);
+    const i = p*4;
+    if (ws){ d[i]=r/ws; d[i+1]=g/ws; d[i+2]=b/ws; } else { d[i]=bg[0]; d[i+1]=bg[1]; d[i+2]=bg[2]; }
+  }
+  ctx.putImageData(img, x0, y0);
+}
+// balon zemini düz değilse (fotoğraf, gölge) true
+function colored0(octx, W, H, items){
+  let uneven = 0, n = 0;
+  for (const b of items){
+    if (!b.spans) continue; n++;
+    const c = b.cover || b, pts = [[c.x-4,c.y-4],[c.x+c.w+4,c.y-4],[c.x-4,c.y+c.h+4],[c.x+c.w+4,c.y+c.h+4]];
+    const v = pts.map(([x,y]) => { x=Math.max(0,Math.min(W-1,Math.round(x))); y=Math.max(0,Math.min(H-1,Math.round(y))); const d=octx.getImageData(x,y,1,1).data; return d[0]+d[1]+d[2]; });
+    if (Math.max(...v) - Math.min(...v) > 40) uneven++;
+  }
+  return n > 0 && uneven/n >= 0.5;
+}
+function render(orig, items){
+  const c = document.createElement("canvas");
+  c.width = orig.width; c.height = orig.height;
+  const ctx = c.getContext("2d");
+  ctx.drawImage(orig, 0, 0);
+  const octx = orig.getContext("2d");
+  // ekran fotoğrafı gibi ışığı düzensiz sayfalarda düz renk kutu yerine çevreden doldur
+  const PHOTO = colored0(octx, orig.width, orig.height, items);
+  // önce tüm eski yazıları kapat
+  const colored = items.map(b => ({b, ...sampleColors(octx, orig.width, orig.height, b.cover || b)}));
+  colored.forEach(({b,bg,fg}) => {
+    const c2 = b.cover || {x:b.x-2, y:b.y-2, w:b.w+4, h:b.h+4};
+    ctx.fillStyle = rgb(bg);
+    if (b.spans && !PHOTO){ // balonun şeklinin dışına taşma
+      const yA = Math.max(Math.floor(c2.y), b.spans.y0), yB = Math.min(Math.ceil(c2.y+c2.h), b.spans.y0+b.spans.rows.length-1);
+      for (let y=yA; y<=yB; y++){
+        const r = b.spans.rows[y-b.spans.y0]; if (!r) continue;
+        const a = Math.max(c2.x, r[0]), e = Math.min(c2.x+c2.w, r[1]+1);
+        if (e>a) ctx.fillRect(a, y, e-a, 1);
+      }
+      return;
+    }
+    inpaint(ctx, c2, bg, b.lineH, b.fg || fg);
+  });
+  // sonra çeviriyi yaz
+  colored.forEach(({b,fg,bg}) => {
+    const f = b.fg || fg;
+    const outline = null;
+    const maxSize = b.lineH ? b.lineH*1.0 : Math.max(14, Math.min(b.cover ? b.cover.h : b.h, orig.width/14));
+    if (b.angle){
+      const cx = b.x + b.w/2, cy = b.y + b.h/2, r = b.angle * Math.PI/180;
+      const c = Math.abs(Math.cos(r)), sn = Math.abs(Math.sin(r));
+      // döndürülmüş kutunun gerçek boyutu (eğik satırın düz hâli)
+      const w = Math.max(10, (b.w*c - b.h*sn) / Math.max(0.2, c*c - sn*sn)), h = Math.max(8, (b.h*c - b.w*sn) / Math.max(0.2, c*c - sn*sn));
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(r);
+      drawFitted(ctx, b.translation, {x:-w/2, y:-h/2, w, h}, rgb(f), b.bold, maxSize, outline);
+      ctx.restore();
+    } else drawFitted(ctx, b.translation, b, rgb(f), b.bold, maxSize, outline, b.room);
+  });
+  return c;
+}
+
+
+
+
+// ---------- ayarlar ----------
+const DEF = {ui:"tr", mode:"book", dir:"rtl", tap:"on", fit:"screen", light:"normal", bg:"dark", engine:"free", key:"", lang:"tr", src:"ja-v"};
+const S = (() => { try{ return Object.assign({}, DEF, JSON.parse(localStorage.getItem("okuyo_set")||"{}")); }catch(e){ return {...DEF}; } })();
+const saveS = () => { try{ localStorage.setItem("okuyo_set", JSON.stringify(S)); }catch(e){} };
+document.querySelectorAll(".seg[data-k]").forEach(seg => {
+  const k = seg.dataset.k;
+  const paint = () => seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v===S[k]));
+  seg.querySelectorAll("button").forEach(b => b.onclick = () => { S[k] = b.dataset.v; saveS(); paint(); });
+  paint();
+});
+$("uLang").value = S.lang;
+document.querySelectorAll('.seg[data-k=ui] button').forEach(b => b.addEventListener("click", () => { applyUI(); route(); }));
+$("key").value = S.key;
+$("names").value = S.names || "";
+$("names").onchange = e => { S.names = e.target.value; saveS(); };
+$("key").onchange = e => { S.key = e.target.value.trim(); saveS(); resumeAll(); };
+const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+const IS_ANDROID = !IS_IOS;   // tabletler masaüstü görünümünde "Android" yazmıyor; iPhone dışında hep göster
+function freeNote(){
+  const web = !window.OkuyoNative;
+  $("appWrap").hidden = !(web && IS_ANDROID);
+  $("note").hidden = !(web && IS_ANDROID) || !!(S.key||"").trim();
+}
+$("uLang").onchange = e => { S.lang = e.target.value; saveS(); };
+
+
+// ---------- arayüz dili ----------
+const EN = {"Sadece Android uygulamasında çalışır":"Only works in the Android app","Ekran çevirisi sadece Android'de var. iPhone ve iPad buna izin vermiyor.":"Screen translation is Android-only. iPhone and iPad don't allow it.","Ekran çevirisi için Android uygulamasını indir: yukarıdaki 📱 Uygulamayı indir butonu.":"Get the Android app for screen translation: use the 📱 Get the app button above.","Ekle":"Add","Resim, PDF veya CBZ linki yapıştır":"Paste an image, PDF or CBZ link","Link açılıyor…":"Opening link…","Geçerli bir link yapıştır.":"Paste a valid link.","Bu link bir resim, PDF ya da CBZ değil. Sayfanın kendisinin linkini yapıştır.":"This link isn't an image, PDF or CBZ. Paste the link of the page itself.","Bu link açılamadı. Dosyayı cihazına kaydedip 📁 Dosya ile yükle.":"Couldn't open this link. Save the file to your device and upload it with 📁 Files.","🎮 Ekran çevirisi":"🎮 Screen translation","Oyunlarda ve diğer uygulamalarda yazıları ekranın üstünde çevirir":"Translates text on top of games and other apps","📷 Kamera":"📷 Camera","Karakter isimleri":"Character names","Bu isimler her sayfada aynı yazılır. İstersen \"= \" ile nasıl yazılacağını belirt.":"These names stay the same on every page. Add \"= \" to set how they're written.","Resimler, PDF veya CBZ · bir bölümün tüm sayfaları":"Images, PDF or CBZ · all pages of a chapter","Bu dosya türü açılamıyor. Resim, PDF ya da CBZ seç.":"This file type can't be opened. Choose an image, PDF or CBZ.","Cihazında yer kalmadı. Birkaç kitabı ya da fotoğrafı silip tekrar dene.":"Your device is out of space. Delete a few books or photos and try again.","Sayfalar kaydedilemedi, tekrar dene.":"Couldn't save the pages, try again.","Bu dosya türü açılamıyor. Resim, PDF ya da CBZ seç.":"This file type can't be opened. Choose an image or PDF.","🖼 Galeri":"🖼 Photos","📁 Dosya":"📁 Files","Çeviri servisine ulaşılamadı. İnternetini kontrol edip sayfayı tekrar yükle.":"Couldn't reach the translation service. Check your internet and upload the page again.","Bugünlük ücretsiz çeviri hakkı doldu":"Today's free translations are used up","📱 Uygulamayı indir":"📱 Get the app","Web sitesinde çeviri yavaş olabilir. Daha hızlı ve kaliteli çeviri için yukarıdan uygulamayı indir.":"Translation can be slow on the website. For faster, better translation, get the app above.","Sayfalar": "Library", "Yükle": "Upload", "Sayfaları seç": "Choose pages", "Resimler veya PDF · bir bölümün tüm sayfaları": "Images or PDF · all pages of a chapter", "Çeviri dili": "Translate to", "Türkçe": "Turkish", "İngilizce": "English", "Almanca": "German", "Fransızca": "French", "İspanyolca": "Spanish", "İtalyanca": "Italian", "Portekizce": "Portuguese", "Rusça": "Russian", "Arapça": "Arabic", "Azerbaycanca": "Azerbaijani", "Japonca": "Japanese", "Korece": "Korean", "Çince": "Chinese", "Ücretsiz çeviri telefonda basit kalır ve günlük sınırı var. Çok daha iyi çeviri için": "Free translation on phones is basic and has a daily limit. For much better translation, add a free Gemini key in", "Ayarlar": "Settings", "'dan ücretsiz Gemini anahtarı ekleyebilirsin.": ".", "Sayfa çevirme": "Page turning", "Çevirme şekli": "Turning style", "Kitap": "Book", "Kaydırma": "Slide", "Dikey": "Vertical", "Okuma yönü": "Reading direction", "Sağdan sola": "Right to left", "Soldan sağa": "Left to right", "Kenara dokununca sayfa çevir": "Tap edges to turn pages", "Açık": "On", "Kapalı": "Off", "Görünüm": "Appearance", "Sayfa boyutu": "Page size", "Ekrana sığdır": "Fit screen", "Genişliğe sığdır": "Fit width", "Okuma ışığı": "Reading light", "Normal": "Normal", "Sıcak": "Warm", "Karanlık mod": "Dark mode", "Arka plan": "Background", "Siyah": "Black", "Beyaz": "White", "Çeviri": "Translation", "Çeviri türü": "Translation type", "Ücretsiz": "Free", "Akıllı (Gemini)": "Smart (Gemini)", "Ücretsiz: cihazında, sınırsız. Akıllı: daha iyi çeviri, kendi ücretsiz Gemini anahtarınla.": "Free: on your device. Smart: better translation with your own free Gemini key.", "Gemini anahtarı": "Gemini key", "Buradan ücretsiz anahtar al": "Get a free key here", "· Anahtar sadece bu cihazda saklanır.": "· The key is stored only on this device.", "Hakkında": "About", "Gizlilik Politikası": "Privacy Policy", "Kullanım Şartları": "Terms of Use", "Oku": "Read", "⬇ Cihaza indir": "⬇ Download to device", "Sil": "Delete", "Vazgeç": "Cancel", "Kaydet": "Save", "Uygulama dili": "App language", "English": "English", "Sayfa yükle": "Upload pages", "Kitabın adı": "Book title", "Geri": "Back", "Sol sayfa": "Left page", "Sağ sayfa": "Right page", "Kitabı indir": "Download book", "Henüz kitap yok.": "No books yet.", "Çevriliyor": "Translating", "Hazır": "Ready", "sayfa": "pages", "Yüklenenler": "Uploaded", "İlk sayfa": "First page", "Son sayfa": "Last page", "Gemini'nin günlük sınırı doldu, ücretsiz çeviriye geçildi": "Gemini's daily limit is reached, switched to free translation", "İndirme hazırlanamadı": "Couldn't prepare the download", "Hazırlanıyor…": "Preparing…", "İndirildi": "Downloaded", "İndirilemedi": "Download failed", "Açılıyor…": "Opening…", "Dosya açılamadı": "Couldn't open the file", "Eklendi, çeviriliyor": "Added, translating", "Gemini sınırı doldu, biraz sonra tekrar denenecek": "Gemini limit reached, will retry shortly", "Gemini anahtarı geçersiz görünüyor. Ayarlar'dan kontrol et.": "The Gemini key looks invalid. Check it in Settings.", "Bugünkü ücretsiz çeviri hakkı doldu. Ayarlar'dan ücretsiz Gemini anahtarı ekleyebilirsin.": "Today's free translations are used up. You can add a free Gemini key in Settings.", "Çeviri için Ayarlar'dan Gemini anahtarı ekle": "Add a Gemini key in Settings to translate", "Bu tarayıcı kayıt izni vermiyor": "This browser doesn't allow saving"};
+$("howBtn").onclick = () => { $("howBox").hidden = !$("howBox").hidden; };
+const T = x => (S.ui === "en" && EN[x]) ? EN[x] : x;
+const ORIG = new WeakMap();
+function applyUI(){
+  document.documentElement.lang = S.ui;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()){
+    if (n.parentNode && (/SCRIPT|STYLE/.test(n.parentNode.nodeName) || n.parentNode.closest("[data-keep]"))) continue;
+    if (!ORIG.has(n)) ORIG.set(n, n.nodeValue);
+    const o = ORIG.get(n), k = o.trim();
+    n.nodeValue = (S.ui === "en" && EN[k]) ? o.replace(k, EN[k]) : o;
+  }
+  document.querySelectorAll("[aria-label],[placeholder]").forEach(el => {
+    for (const a of ["aria-label","placeholder"]){
+      if (!el.hasAttribute(a)) continue;
+      const key = "o_"+a.replace("-","");
+      if (!el.dataset[key]) el.dataset[key] = el.getAttribute(a);
+      const o = el.dataset[key];
+      el.setAttribute(a, (S.ui === "en" && EN[o]) ? EN[o] : o);
+    }
+  });
+}
+
+// ---------- sekmeler ----------
+const TABS = ["read","upload","settings"];
+function route(){
+  let t = (location.hash||"#read").slice(1);
+  if (t==="reading"){ if (R && R.b) return; t = "read"; }
+  if (!TABS.includes(t)) t = "read";
+  TABS.forEach(x => $("t-"+x).classList.toggle("on", x===t));
+  document.querySelectorAll("nav.bn a").forEach(a => a.classList.toggle("on", a.dataset.t===t));
+  $("tabs").scrollTop = 0;
+  if (t==="read") renderShelf(); if (t==="upload"){ renderUploads(); freeNote(); }
+}
+window.addEventListener("hashchange", route);
+
+// ---------- cihazdaki kitaplık ----------
+const NOSPACE = e => !!e && (e.name === "QuotaExceededError" || /quota|space|disk|full/i.test(String(e.message||e)));
+function noSpace(){ toast("Cihazında yer kalmadı. Birkaç kitabı ya da fotoğrafı silip tekrar dene.", 7000); }
+const DB = {
+  db:null,
+  open(){
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) => {
+      try{
+        const r = indexedDB.open("okuyo", 1);
+        r.onupgradeneeded = () => { const d=r.result; d.createObjectStore("books",{keyPath:"id"}); d.createObjectStore("pages",{keyPath:"key"}); d.createObjectStore("kv",{keyPath:"k"}); };
+        r.onsuccess = () => { this.db = r.result; res(this.db); };
+        r.onerror = () => rej(r.error);
+      }catch(e){ rej(e); }
+    });
+  },
+  async run(s, mode, fn){
+    const d = await this.open();
+    return new Promise((res, rej) => { const t = d.transaction(s, mode); const q = fn(t.objectStore(s)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); });
+  },
+  all(s){ return this.run(s,"readonly",o=>o.getAll()); },
+  get(s,k){ return this.run(s,"readonly",o=>o.get(k)); },
+  put(s,v){ return this.run(s,"readwrite",o=>o.put(v)); },
+  del(s,k){ return this.run(s,"readwrite",o=>o.delete(k)); }
+};
+let B = [];
+const pkey = (id,i) => id+"#"+i;
+const saveBook = b => DB.put("books", b).catch(()=>{});
+const toBlob = (c,t="image/jpeg",q=0.9) => new Promise(r => c.toBlob(r,t,q));
+async function blobToCanvas(b){ const bm = await createImageBitmap(b); const c=document.createElement("canvas"); c.width=bm.width; c.height=bm.height; c.getContext("2d").drawImage(bm,0,0); if (bm.close) bm.close(); return c; }
+async function thumb(c, max=420){ const k=Math.min(1,max/Math.max(c.width,c.height)); const t=document.createElement("canvas"); t.width=Math.round(c.width*k); t.height=Math.round(c.height*k); t.getContext("2d").drawImage(c,0,0,t.width,t.height); return toBlob(t,"image/jpeg",0.85); }
+const strip = items => items.map(({x,y,w,h,cover,spans,lineH,text,translation,fg,bold,angle}) => ({x,y,w,h,cover,spans,lineH,text,translation,fg,bold,angle}));
+const covers = new Map();
+function coverUrl(b){
+  const c = covers.get(b.id); if (c && c.blob===b.cover) return c.url;
+  if (c) URL.revokeObjectURL(c.url);
+  if (!b.cover) return "";
+  const url = URL.createObjectURL(b.cover); covers.set(b.id,{blob:b.cover,url}); return url;
+}
+
+// ---------- raf ----------
+function renderShelf(){
+  const g = $("grid"); g.textContent = "";
+  if (!B.length){
+    g.style.display = "block";
+    g.innerHTML = `<div class="empty"><div><p>${T("Henüz kitap yok.")}</p><a class="big" href="#upload" style="text-decoration:none;display:inline-block">${T("Sayfa yükle")}</a></div></div>`;
+    return;
+  }
+  g.style.display = "";
+  [...B].sort((a,b)=>(b.lastRead||b.created)-(a.lastRead||a.created)).forEach(b => {
+    const el = document.createElement("button"); el.className = "bk";
+    const cv = document.createElement("div"); cv.className = "cvw";
+    const img = document.createElement("img"); img.alt = ""; img.src = coverUrl(b);
+    cv.append(img);
+    const done = b.states.filter(x => x==="done" || x==="err").length;
+    if (done < b.n){
+      const ov = document.createElement("div"); ov.className = "ld";
+      ov.innerHTML = '<i></i><small></small>';
+      ov.querySelector("small").textContent = QUOTA ? T("Bugünlük ücretsiz çeviri hakkı doldu") : `${T("Çevriliyor")} ${done}/${b.n}`;
+      if (QUOTA) ov.querySelector("i").style.display = "none";
+      cv.append(ov);
+    }
+    const s = document.createElement("span"); s.textContent = b.title;
+    el.append(cv, s);
+    let t, long = false;
+    el.onpointerdown = () => { long = false; t = setTimeout(() => { long = true; openOpts(b); }, 550); };
+    el.onpointerup = el.onpointerleave = el.onpointercancel = () => clearTimeout(t);
+    el.oncontextmenu = e => { e.preventDefault(); clearTimeout(t); if (!long) openOpts(b); long = true; };
+    el.onclick = () => { if (long){ long = false; return; } openReader(b); };
+    g.append(el);
+  });
+}
+let ob = null;
+function openOpts(b){ ob = b; $("oName").value = b.title; $("opts").classList.add("open"); }
+$("opts").onclick = e => { if (e.target.id==="opts") $("opts").classList.remove("open"); };
+$("oNo").onclick = () => $("opts").classList.remove("open");
+$("oOk").onclick = () => { const v = $("oName").value.trim(); if (v && ob){ ob.title = v; saveBook(ob); } $("opts").classList.remove("open"); renderShelf(); };
+// kitabı cihaza indir (çevrilmiş sayfalar, zip)
+async function downloadBook(b){
+  if (!window.JSZip) return toast("İndirme hazırlanamadı");
+  toast("Hazırlanıyor…", 60000);
+  try{
+    const zip = new JSZip();
+    for (let i=0;i<b.n;i++){
+      const p = await DB.get("pages", pkey(b.id,i));
+      if (p) zip.file(`${String(i+1).padStart(3,"0")}.jpg`, p.result || p.orig);
+    }
+    const name = (b.title.replace(/[^\p{L}\p{N} ._-]/gu,"_") || "kitap") + ".zip";
+    if (NATIVE){ const b64 = await zip.generateAsync({type:"base64"}); $("toast").classList.remove("show"); NATIVE.saveFile(b64, name, "application/zip"); return; }
+    const blob = await zip.generateAsync({type:"blob"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (b.title.replace(/[^\p{L}\p{N} ._-]/gu,"_") || "kitap") + ".zip";
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("İndirildi");
+  }catch(e){ toast("İndirilemedi"); }
+}
+$("oDl").onclick = () => { const b = ob; $("opts").classList.remove("open"); if (b) downloadBook(b); };
+$("rDl").onclick = e => { e.stopPropagation(); if (R.b) downloadBook(R.b); };
+$("oDel").onclick = async () => {
+  const b = ob; $("opts").classList.remove("open");
+  B = B.filter(x => x!==b); renderShelf();
+  await DB.del("books", b.id).catch(()=>{});
+  for (let i=0;i<b.n;i++) await DB.del("pages", pkey(b.id,i)).catch(()=>{});
+};
+
+// ---------- ekleme ----------
+const pick = () => $("file").click();
+function prepFree(){}
+$("dz").onclick = () => { prepFree(); pick(); };
+$("dz").onkeydown = e => { if (e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } };
+function renderUploads(){
+  const l = $("ulist"); l.textContent = "";
+  if (!B.length) return;
+  const h = document.createElement("h2"); h.textContent = T("Yüklenenler"); l.append(h);
+  [...B].sort((a,b)=>b.created-a.created).forEach(b => {
+    const done = b.states.filter(s=>s==="done"||s==="err").length;
+    const it = document.createElement("button"); it.className = "it";
+    const img = document.createElement("img"); img.alt = ""; img.src = coverUrl(b);
+    const m = document.createElement("div"); m.className = "m";
+    const nm = document.createElement("b"); nm.textContent = b.title; m.append(nm);
+    if (done < b.n){
+      const sm = document.createElement("small"); sm.textContent = `${T("Çevriliyor")} · ${done}/${b.n} ${T("sayfa")}`;
+      const pb = document.createElement("div"); pb.className = "pb"; const pi = document.createElement("i"); pi.style.width = Math.round(done/b.n*100)+"%"; pb.append(pi);
+      m.append(sm, pb);
+    } else { const ok = document.createElement("span"); ok.className = "ok"; ok.textContent = `${T("Hazır")} · ${b.n} ${T("sayfa")}`; m.append(ok); }
+    const dl = document.createElement("span"); dl.className = "idl"; dl.textContent = "⬇"; dl.setAttribute("role","button"); dl.setAttribute("aria-label", T("Kitabı indir"));
+    dl.onclick = e => { e.stopPropagation(); downloadBook(b); };
+    it.append(img, m, dl);
+    it.onclick = () => openReader(b);
+    l.append(it);
+  });
+}
+let upT;
+const upSoon = () => { clearTimeout(upT); upT = setTimeout(() => { if (R.b) return; const h = location.hash||"#read"; if (h==="#upload") renderUploads(); if (h==="#read" || h==="") renderShelf(); }, 250); };
+for (const id of ["file","fileP","fileF","fileC"]) $(id).onchange = e => { addFiles([...e.target.files]); e.target.value = ""; };
+$("pkPhoto").onclick = () => { prepFree(); $("fileP").click(); };
+$("pkFile").onclick = () => { prepFree(); $("fileF").click(); };
+$("pkCam").onclick = () => { prepFree(); $("fileC").click(); };
+// link ile yükleme: doğrudan resim/PDF/CBZ linki
+async function fetchLink(url){
+  let blob = null, type = "";
+  if (NATIVE && NATIVE.fetchUrl){ // uygulama her linki indirebilir
+    const r = await withTO(nb("fetchUrl", url), 60000);
+    const bin = atob(r.data); const u8 = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+    type = r.mime || ""; blob = new Blob([u8], {type});
+  } else {
+    const r = await withTO(fetch(url, {mode:"cors"}), 60000);
+    if (!r.ok) throw new Error("http " + r.status);
+    blob = await r.blob(); type = blob.type || r.headers.get("content-type") || "";
+  }
+  let name = decodeURIComponent((url.split(/[?#]/)[0].split("/").pop() || "sayfa")) || "sayfa";
+  if (!/\.(png|jpe?g|webp|gif|bmp|heic|pdf|cbz|zip)$/i.test(name)){
+    const ext = /pdf/.test(type) ? "pdf" : /zip|cbz/.test(type) ? "cbz" : /png/.test(type) ? "png" : /webp/.test(type) ? "webp" : /image/.test(type) ? "jpg" : "";
+    if (!ext) throw {code:"not_file"};
+    name += "." + ext;
+  }
+  return new File([blob], name, {type: type.split(";")[0]});
+}
+$("lkForm").onsubmit = async e => {
+  e.preventDefault();
+  const url = $("lkUrl").value.trim();
+  if (!/^https?:\/\//i.test(url)) return toast("Geçerli bir link yapıştır.");
+  toast("Link açılıyor…", 60000);
+  try{ const f = await fetchLink(url); $("lkUrl").value = ""; await addFiles([f]); }
+  catch(err){ toast(err && err.code === "not_file" ? "Bu link bir resim, PDF ya da CBZ değil. Sayfanın kendisinin linkini yapıştır." : "Bu link açılamadı. Dosyayı cihazına kaydedip 📁 Dosya ile yükle.", 6000); }
+};
+// ekran çevirisi (sadece Android uygulamasında)
+$("scrBtn").hidden = false;
+$("scrBtn").querySelector("small").textContent = T(NATIVE ? "Oyunlarda ve diğer uygulamalarda yazıları ekranın üstünde çevirir" : "Sadece Android uygulamasında çalışır");
+$("scrBtn").onclick = () => {
+  if (NATIVE && NATIVE.screenStart) return NATIVE.screenStart(S.lang || "tr");
+  if (IS_IOS) return toast("Ekran çevirisi sadece Android'de var. iPhone ve iPad buna izin vermiyor.", 6000);
+  toast("Ekran çevirisi için Android uygulamasını indir: yukarıdaki 📱 Uygulamayı indir butonu.", 6000);
+};
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => { e.preventDefault(); addFiles([...e.dataTransfer.files]); });
+document.addEventListener("dragenter", () => $("dz").classList.add("over"));
+document.addEventListener("dragleave", e => { if (!e.relatedTarget) $("dz").classList.remove("over"); });
+const byName = (a,b) => a.name.localeCompare(b.name, undefined, {numeric:true});
+async function addFiles(list){
+  const isPdf = f => f.type==="application/pdf" || /\.pdf$/i.test(f.name);
+  const isImg = f => f.type.startsWith("image/") || /\.(png|jpe?g|webp|heic|heif|gif|bmp)$/i.test(f.name);
+  const isCbz = f => /\.(cbz|zip)$/i.test(f.name) || /zip|cbz/i.test(f.type);
+  const all = list.length;
+  list = list.filter(f => isPdf(f) || isImg(f) || isCbz(f)).sort(byName);
+  if (!list.length && all) return toast("Bu dosya türü açılamıyor. Resim, PDF ya da CBZ seç.");
+  if (!list.length) return;
+  const blobs = [];
+  for (const f of list){
+    try{
+      if (isCbz(f)){
+        toast("Açılıyor…", 60000);
+        const z = await JSZip.loadAsync(f);
+        const ents = Object.values(z.files).filter(e => !e.dir && /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(e.name) && !/(^|\/)(__MACOSX|\.)/.test(e.name))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric:true}));
+        for (const e of ents){ const raw = await e.async("blob"); const ext = e.name.split(".").pop().toLowerCase(); blobs.push(new Blob([raw], {type: ext === "jpg" ? "image/jpeg" : "image/" + ext})); }
+        $("toast").classList.remove("show");
+      }
+      else if (isPdf(f)){ toast("Açılıyor…", 60000); for (const c of await pdfToCanvases(f)) blobs.push(await toBlob(c,"image/jpeg",0.92)); $("toast").classList.remove("show"); }
+      else blobs.push(f);
+    }catch(e){}
+  }
+  if (!blobs.length) return toast("Dosya açılamadı");
+  const base = list[0].name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
+  const t = base.replace(/\s*\d+$/,"").trim();
+  const id = String(Date.now());
+  const b = {id, title:(t.length>=3?t:base)||"Kitap", lang:S.lang, src:"auto", dir:"rtl", tier:"quick", created:Date.now(), lastRead:0, lastPage:0, fav:false, done:false, n:blobs.length, states:blobs.map(()=>"wait"), cover: await thumb(await blobToCanvas(blobs[0]))};
+  try{
+    for (let i=0;i<blobs.length;i++) await DB.put("pages", {key:pkey(id,i), book:id, i, orig:blobs[i], result:null, items:[]});
+    await DB.put("books", b);
+  }catch(e){
+    for (let i=0;i<blobs.length;i++) DB.del && DB.del("pages", pkey(id,i)).catch(()=>{});
+    return NOSPACE(e) ? noSpace() : toast("Sayfalar kaydedilemedi, tekrar dene.", 5000);
+  }
+  B.push(b); $("dz").classList.remove("over"); pump(); location.hash = "read";
+  toast("Eklendi, çeviriliyor");
+}
+
+// ---------- arka planda çeviri (görünmez) ----------
+const LIMIT = 4; let running = 0, paused = false, QUOTA = false;
+function nextJob(){
+  if (R.b){ let best=-1, bd=1e9; R.b.states.forEach((s,i)=>{ if (s==="wait"){ const d = i>=R.cur ? i-R.cur : (R.cur-i)+1.5; if (d<bd){ bd=d; best=i; } } }); if (best>=0) return [R.b,best]; }
+  for (const b of [...B].sort((a,b)=>a.created-b.created)){ const i = b.states.indexOf("wait"); if (i>=0) return [b,i]; }
+  return null;
+}
+function pump(){
+  while (!paused && running < LIMIT){
+    const j = nextJob(); if (!j) break;
+    const [b,i] = j; b.states[i] = "busy"; running++;
+    work(b,i).finally(() => { running--; pump(); });
+  }
+}
+async function work(b, i){
+  try{
+    const p = await DB.get("pages", pkey(b.id,i)); if (!p){ b.states[i]="err"; return; }
+    const c = await blobToCanvas(p.orig);
+    const items = await withTO(translatePage(c, b), 240000);
+    if (!B.includes(b)) return;
+    const out = render(c, items);
+    p.result = await toBlob(out,"image/jpeg",0.9); p.items = strip(items);
+    try{ await DB.put("pages", p); }
+    catch(e){ if (NOSPACE(e)){ b.states[i]="wait"; paused = true; noSpace(); return; } throw e; }
+    b.states[i] = "done";
+    if (i===0){ b.cover = await thumb(out); if (!R.b && (location.hash||"#read")==="#read") renderShelf(); }
+    saveBook(b); upSoon();
+    if (R.b===b) R.ready(i);
+  }catch(e){
+    if (!B.includes(b)) return;
+    const code = e && e.code;
+    if (code==="need_click"){ b.states[i]="wait"; paused = true; needClick = true; return; }
+    if (code==="quota"){ b.states[i]="wait"; if (!paused){ paused = true; toast("Gemini sınırı doldu, biraz sonra tekrar denenecek", 4000); setTimeout(()=>{ paused=false; pump(); }, 60000); } return; }
+    if (code==="bad_key"){ b.states[i]="wait"; paused = true; toast("Gemini anahtarı geçersiz görünüyor. Ayarlar'dan kontrol et.", 5000); return; }
+    if (code==="free_quota"){ b.states[i]="wait"; paused = true; QUOTA = true; upSoon(); toast("Bugünkü ücretsiz çeviri hakkı doldu. Ayarlar'dan ücretsiz Gemini anahtarı ekleyebilirsin.", 6000); return; }
+    if (code==="no_free" || code==="no_key"){ b.states[i]="wait"; paused = true; if (!R.b) freeNote(); toast("Çeviri için Ayarlar'dan Gemini anahtarı ekle", 5000); return; }
+    b.tries = b.tries || {};
+    b.tries[i] = (b.tries[i]||0) + 1;
+    if (b.tries[i] < 2){ b.states[i] = "wait"; setTimeout(pump, 3000); return; }   // bir kez daha dene
+    if (code === "tr_fail") toast("Çeviri servisine ulaşılamadı. İnternetini kontrol edip sayfayı tekrar yükle.", 6000);
+    b.states[i] = "err"; saveBook(b); upSoon();
+    if (R.b===b) R.ready(i);
+  }
+}
+
+// çeviri paketi indirmek için bir dokunuş gerekiyorsa: ilk dokunuşta hazırla
+let needClick = false;
+function resumeAll(){ paused = false; needClick = false; pump(); }
+// bilgisayarda Chrome'un sınırsız çevirisini ilk dokunuşta indirmeye başla
+document.addEventListener("pointerdown", () => {
+  if (!("Translator" in self)) return;
+  for (const k of PENDING_PAIRS){ const [a, c] = k.split(">"); if (!trs[k]) getTranslator(a, c, true).catch(()=>{}); }
+  PENDING_PAIRS.clear();
+  if (needClick) resumeAll();
+}, true);
+document.querySelectorAll('.seg[data-k=engine] button').forEach(b => b.addEventListener("click", resumeAll));
+
+// ---------- okuyucu: kitap gibi sayfa çevirme ----------
+const stage = $("stage"), reader = $("reader");
+const R = {b:null, cur:0, urls:new Map(), busy:false, ready(){}};
+async function urlFor(i){
+  const b = R.b; if (!b || i<0 || i>=b.n) return null;
+  const s = b.states[i];
+  if (s!=="done" && s!=="err") return null;              // çeviri bitene kadar bekle
+  const have = R.urls.get(i); if (have) return have;
+  const p = await DB.get("pages", pkey(b.id,i)); if (!p || R.b!==b) return null;
+  const url = URL.createObjectURL(p.result || p.orig);
+  R.urls.set(i, url); return url;
+}
+function pageEl(i){
+  const d = document.createElement("div"); d.className = "pg"; d.dataset.i = i;
+  const paper = document.createElement("div"); paper.className = "paper";
+  const url = R.urls.get(i);
+  if (url){ const img = document.createElement("img"); img.src = url; img.alt = ""; paper.append(img); }
+  else { const w = document.createElement("div"); w.className = "wait"; paper.append(w); }
+  const sh = document.createElement("div"); sh.className = "shade"; paper.append(sh);
+  d.append(paper); return d;
+}
+async function prefetch(){
+  for (const i of [R.cur, R.cur+1, R.cur-1, R.cur+2]) await urlFor(i);
+  for (const [i,u] of R.urls) if (Math.abs(i-R.cur) > 3){ URL.revokeObjectURL(u); R.urls.delete(i); }
+}
+function showStatic(){
+  stage.textContent = ""; stage.append(pageEl(R.cur));
+  $("rNum").textContent = `${R.cur+1} / ${R.b.n}`;
+}
+R.ready = async i => {
+  if (S.mode==="vertical"){ if (Math.abs(i-R.cur) <= 4) loadV(i); return; }
+  if (Math.abs(i-R.cur) <= 2){ await urlFor(i); if (i===R.cur && !R.busy) showStatic(); }
+};
+const rtl = () => S.dir !== "ltr";
+function applyLook(){
+  reader.classList.toggle("white", S.bg==="white");
+  reader.classList.toggle("warm", S.light==="warm");
+  reader.classList.toggle("night", S.light==="night");
+  reader.classList.toggle("fitw", S.fit==="width");
+  reader.classList.toggle("vert", S.mode==="vertical");
+}
+let vio = null;
+function buildVertical(){
+  const v = $("vlist"); v.textContent = "";
+  if (vio) vio.disconnect();
+  vio = new IntersectionObserver(es => es.forEach(async e => {
+    const i = Number(e.target.dataset.i);
+    if (e.isIntersecting){
+      if (e.intersectionRatio > 0 || true) loadV(i);
+    }
+  }), {root:v, rootMargin:"150% 0px"});
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ const i = Number(e.target.dataset.i); if (i!==R.cur){ R.cur = i; const b=R.b; b.lastPage=i; b.lastRead=Date.now(); if (i===b.n-1) b.done=true; saveBook(b); $("rNum").textContent = `${i+1} / ${b.n}`; pump(); } } }), {root:v, rootMargin:"-50% 0px -50% 0px"});
+  for (let i=0;i<R.b.n;i++){
+    const d = document.createElement("div"); d.className = "vp"; d.dataset.i = i;
+    d.innerHTML = '<div class="wait"></div>';
+    v.append(d); vio.observe(d); cio.observe(d);
+  }
+  R.vcio = cio;
+  requestAnimationFrame(() => v.children[R.cur]?.scrollIntoView({block:"start"}));
+  $("rNum").textContent = `${R.cur+1} / ${R.b.n}`;
+}
+async function loadV(i){
+  const d = $("vlist").children[i]; if (!d || d.querySelector("img")) return;
+  const b = R.b; if (!b) return;
+  const s = b.states[i]; if (s!=="done" && s!=="err") return;
+  const p = await DB.get("pages", pkey(b.id,i)); if (!p || R.b!==b) return;
+  const img = document.createElement("img"); img.alt = `Sayfa ${i+1}`; img.src = URL.createObjectURL(p.result||p.orig);
+  d.textContent = ""; d.style.minHeight = "0"; d.append(img);
+}
+async function openReader(b){
+  R.b = b; R.cur = Math.min(b.lastPage||0, b.n-1);
+  $("rTitle").textContent = b.title;
+  applyLook();
+  reader.classList.add("open"); reader.classList.remove("ui");
+  rTab = (location.hash||"#read").slice(1) || "read";
+  if (location.hash!=="#reading") location.hash = "reading";
+  if (S.mode==="vertical") buildVertical();
+  else { await prefetch(); showStatic(); }
+  pump();
+  const el = document.documentElement;
+  if (NATIVE) NATIVE.fullscreen(true);
+}
+function closeReader(){
+  reader.classList.remove("open"); R.b = null;
+  if (vio) vio.disconnect(); if (R.vcio) R.vcio.disconnect();
+  $("vlist").querySelectorAll("img").forEach(im => URL.revokeObjectURL(im.src)); $("vlist").textContent = "";
+  R.urls.forEach(u=>URL.revokeObjectURL(u)); R.urls.clear(); stage.textContent = "";
+  if (NATIVE) NATIVE.fullscreen(false);
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  route();
+}
+let rTab = "read";
+function leaveReader(){ if (location.hash==="#reading") history.back(); else closeReader(); }
+$("back").onclick = e => { e.stopPropagation(); leaveReader(); };
+$("pLeft").onclick = e => { e.stopPropagation(); turn(rtl() ? 1 : -1); };
+$("pRight").onclick = e => { e.stopPropagation(); turn(rtl() ? -1 : 1); };
+window.addEventListener("hashchange", () => { if (R.b && location.hash!=="#reading") closeReader(); });
+function setCur(i){
+  R.cur = i; const b = R.b;
+  b.lastPage = i; b.lastRead = Date.now(); if (i===b.n-1) b.done = true; saveBook(b);
+  showStatic(); prefetch().then(() => { if (!R.busy) showStatic(); }); pump();
+}
+
+// çevirme animasyonu. dir: +1 sonraki, -1 önceki
+// manga (sağdan sola): sayfa sağ kenarından menteşeli, sola sürükleyince değil SAĞA sürükleyince ilerler
+let flip = null;
+function startFlip(dir){
+  const to = R.cur + dir; if (!R.b || to<0 || to>=R.b.n) return null;
+  const isR = rtl();
+  stage.textContent = "";
+  const under = pageEl(dir>0 ? to : R.cur);
+  const leaf  = pageEl(dir>0 ? R.cur : to);
+  leaf.style.transformOrigin = isR ? "right center" : "left center";
+  stage.append(under, leaf);
+  flip = {dir, to, under, leaf, rtl:isR, slide: S.mode==="slide", p:0};
+  if (flip.slide) leaf.style.transformOrigin = "center";
+  setP(0); return flip;
+}
+function setP(p){
+  const f = flip; if (!f) return;
+  f.p = Math.max(0, Math.min(1, p));
+  // ileri: üstteki sayfa 0→90° kalkar. geri: önceki sayfa 90°→0 iner
+  const a = (f.dir>0 ? f.p : 1-f.p) * 92;
+  const sign = f.rtl ? 1 : -1;
+  if (f.slide){ // kaydırma: iki sayfa yan yana kayar
+    const W = stage.clientWidth;
+    const s = (f.dir>0 ? 1 : -1) * sign;        // mevcut sayfanın gittiği yön
+    const curEl = f.dir>0 ? f.leaf : f.under, toEl = f.dir>0 ? f.under : f.leaf;
+    curEl.style.transform = `translateX(${s*f.p*W}px)`;
+    toEl.style.transform = `translateX(${s*f.p*W - s*W}px)`;
+    return;
+  }
+  f.leaf.style.transform = `rotateY(${sign*a}deg)`;
+  const lift = a/92;
+  f.leaf.querySelector(".shade").style.cssText = `opacity:${lift*0.55};background:linear-gradient(${f.rtl?"270deg":"90deg"},#0000 0%,#0000 40%,#000 100%)`;
+  f.under.querySelector(".shade").style.cssText = `opacity:${(1-lift)*0.45};background:#000`;
+}
+function finishFlip(commit){
+  const f = flip; if (!f) return;
+  R.busy = true;
+  const from = f.p, target = commit ? 1 : 0, dur = Math.max(120, Math.abs(target-from)*340);
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now-t0)/dur), e = 1-Math.pow(1-k,3);
+    setP(from + (target-from)*e);
+    if (k<1) requestAnimationFrame(step);
+    else { flip = null; R.busy = false; if (commit) setCur(f.to); else showStatic(); }
+  };
+  requestAnimationFrame(step);
+}
+function turn(dir){ if (R.busy || flip) return; if (!startFlip(dir)){ nudge(dir); return; } finishFlip(true); }
+function nudge(){}
+
+// dokunma ve sürükleme
+let drag = null;
+reader.addEventListener("pointerdown", e => {
+  if (e.target.closest(".bar button, .fb") || R.busy) return;
+  if (S.mode==="vertical"){ drag = {x0:e.clientX, y0:e.clientY, t0:performance.now(), moved:false, dir:0, vert:true}; return; }
+  drag = {x0:e.clientX, t0:performance.now(), moved:false, dir:0};
+  drag.y0 = e.clientY;
+  if (S.fit!=="width") reader.setPointerCapture(e.pointerId);
+});
+reader.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x0;
+  if (drag.vert){ if (Math.abs(dx)>10 || Math.abs(e.clientY-drag.y0)>10) drag.moved = true; return; }
+  if (!drag.moved && S.fit==="width" && Math.abs(e.clientY-drag.y0) > Math.abs(dx) && Math.abs(e.clientY-drag.y0) > 10){ drag.moved = true; drag.dir = 0; drag.scroll = true; return; }
+  if (!drag.moved && Math.abs(dx) > 10){
+    if (S.fit==="width") reader.setPointerCapture(e.pointerId);
+    drag.moved = true;
+    const isR = rtl();
+    drag.dir = (isR ? dx>0 : dx<0) ? 1 : -1;
+    if (!startFlip(drag.dir)){ drag.dir = 0; }
+  }
+  if (drag.moved && drag.dir) setP(Math.abs(dx) / (stage.clientWidth*0.75));
+});
+reader.addEventListener("pointerup", e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.moved){ // dokunma
+    const x = e.clientX / window.innerWidth, isR = rtl();
+    if (S.tap==="off" || S.mode==="vertical"){ reader.classList.toggle("ui"); return; }
+    if (x < 0.3) turn(isR ? 1 : -1);
+    else if (x > 0.7) turn(isR ? -1 : 1);
+    else reader.classList.toggle("ui");
+    return;
+  }
+  if (d.vert || d.scroll) return;
+  if (!d.dir){ nudge(); return; }
+  const v = Math.abs(e.clientX - d.x0) / Math.max(1, performance.now()-d.t0);
+  finishFlip(flip && (flip.p > 0.3 || v > 0.5));
+});
+reader.addEventListener("pointercancel", () => { if (drag && flip) finishFlip(false); drag = null; });
+document.addEventListener("keydown", e => {
+  if (!R.b) return;
+  if (e.key==="Escape") return leaveReader();
+  if (S.mode==="vertical") return;
+  const isR = rtl();
+  if (e.key==="ArrowLeft") turn(isR ? 1 : -1);
+  if (e.key==="ArrowRight") turn(isR ? -1 : 1);
+  if (e.key==="Escape") closeReader();
+});
+
+// ---------- başlat ----------
+(async () => {
+  try{
+    B = (await DB.all("books")) || [];
+    // yeni sürüm geldiyse eski çevirileri kendiliğinden yeniden yap (kitabı silmeye gerek kalmasın)
+    const APP_VER = "27";
+    let ver = null; try{ ver = localStorage.getItem("okuyo_ver"); }catch(e){}
+    const redo = ver !== APP_VER;
+    B.forEach(b => {
+      b.states = b.states.map(s => (s==="busy" || redo) ? "wait" : s);
+      if (!b.lang) b.lang = "tr";
+      if (redo){ delete b.ocr; delete b.nscript; delete b.srcCode; saveBook(b); }
+    });
+    try{ localStorage.setItem("okuyo_ver", APP_VER); }catch(e){}
+  }
+  catch(e){ toast("Bu tarayıcı kayıt izni vermiyor", 5000); }
+  applyUI(); route(); pump();
+  // önceden hazırlık: site açılınca yazı okuyucuyu ve son kullanılan dil dosyasını arkada indir
+  const warm = () => {
+    if (NATIVE || ((S.engine==="smart") && (S.key||"").trim())) return;
+    paddle().catch(() => {});
+  };
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(warm);
+})();
+}
+</script>
+</body>
+</html>
