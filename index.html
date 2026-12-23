@@ -47,6 +47,16 @@
   nav.bn a.on svg{color:var(--acc)}
   .dz{border:2px dashed light-dark(#e3d9de,#3a343e);border-radius:22px;background:var(--card);padding:36px 20px;text-align:center;cursor:pointer}
   .dz.over{border-color:var(--acc)}
+  .gdesc{color:var(--soft);font-size:15px;line-height:1.5;margin:0 0 14px}
+  .gnote{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:light-dark(#fff3f6,#2a1f25);font-size:14px;line-height:1.45}
+  .gnote[hidden]{display:none}
+  .row.tg{display:flex;align-items:center;justify-content:space-between}
+  .sw{position:relative;width:52px;height:30px;flex:none}
+  .sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+  .sw i{position:absolute;inset:0;border-radius:99px;background:light-dark(#ddd6da,#3a353d);transition:.2s}
+  .sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .sw input:checked+i{background:var(--acc)}
+  .sw input:checked+i::after{left:25px}
   .lk{display:flex;gap:8px;margin:8px 0 4px}
   .lk .inp{flex:1;min-width:0}
   .lk button{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;cursor:pointer}
@@ -114,10 +124,8 @@
   <section class="tab" id="t-upload"><div class="wrap">
     <div class="top"><h1>Yükle</h1><span class="appwrap" id="appWrap" hidden><a class="appbtn" id="appBtn" href="okuyo.apk" download>📱 Uygulamayı indir</a><button class="howbtn" id="howBtn" type="button">Nasıl yüklenir?</button></span></div>
     <div class="howbox" id="howBox" hidden>İndirme bitince bildirimden <b>okuyo.apk</b> dosyasına dokun ve <b>Yükle</b>'ye bas. Telefon izin isterse <b>"Bu kaynağa izin ver"</b>i açıp tekrar dene.</div>
-    <div class="dz" id="dz" role="button" tabindex="0"><div class="ic">↑</div><b>Sayfaları seç</b><p>Resimler, PDF veya CBZ · bir bölümün tüm sayfaları</p></div>
-    <div class="pk"><button type="button" id="pkPhoto">🖼 Galeri</button><button type="button" id="pkFile">📁 Dosya</button><button type="button" id="pkCam">📷 Kamera</button></div>
+    <div class="dz" id="dz" role="button" tabindex="0"><div class="ic">↑</div><b>Sayfa ekle</b><p>Galeri, kamera, PDF veya CBZ · bir bölümün tüm sayfaları</p></div>
     <form class="lk" id="lkForm"><input class="inp" id="lkUrl" type="url" inputmode="url" placeholder="Resim, PDF veya CBZ linki yapıştır" autocomplete="off"><button type="submit">Ekle</button></form>
-    <button type="button" class="scr" id="scrBtn" hidden>🎮 Ekran çevirisi <small>Oyunlarda ve diğer uygulamalarda yazıları ekranın üstünde çevirir</small></button>
     <label class="lng">Çeviri dili
       <select id="uLang">
         <option value="tr">Türkçe</option><option value="en">İngilizce</option><option value="de">Almanca</option><option value="fr">Fransızca</option>
@@ -126,6 +134,15 @@
       </select></label>
     <div class="notice" id="note" hidden>Web sitesinde çeviri yavaş olabilir. Daha hızlı ve kaliteli çeviri için yukarıdan uygulamayı indir.</div>
     <div class="lst" id="ulist"></div>
+  </div></section>
+  <section class="tab" id="t-game"><div class="wrap">
+    <div class="top"><h1>Oyun ekranı çevirici</h1></div>
+    <p class="gdesc">Oyunlardaki ve diğer uygulamalardaki yazıları, ekranın üstünde senin dilinde gösterir.</p>
+    <div class="group">
+      <div class="row tg"><b>Çeviriciyi aç</b><label class="sw"><input type="checkbox" id="gOn"><i></i></label></div>
+      <div class="row"><b>Nasıl çalışır?</b><p class="hint">Açınca oyununa geç. Ekranda beliren pembe <strong>Çevir</strong> düğmesine dokun, çeviri yazıların üstünde çıkar. Ekrana dokununca kapanır. Düğmeyi istediğin yere sürükleyebilirsin.</p></div>
+    </div>
+    <p class="gnote" id="gNote" hidden></p>
   </div></section>
   <section class="tab" id="t-settings"><div class="wrap">
     <div class="top"><h1>Ayarlar</h1></div>
@@ -153,19 +170,17 @@
     <div class="grp"><h3>Hakkında</h3>
       <a class='row lnk' href='gizlilik.html'>Gizlilik Politikası <span>›</span></a>
       <a class='row lnk' href='kullanim-sartlari.html'>Kullanım Şartları <span>›</span></a>
-      <div class="row" style="color:var(--soft);font-size:14px">Okuyo · Sürüm 27 · ayselterlik95@gmail.com</div>
+      <div class="row" style="color:var(--soft);font-size:14px">Okuyo · Sürüm 28 · ayselterlik95@gmail.com</div>
     </div>
   </div></section>
 </div>
 <nav class="bn">
   <a href="#read" data-t="read"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 1 2-2h13v2H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Oku</a>
   <a href="#upload" data-t="upload"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yükle</a>
+  <a href="#game" data-t="game"><svg viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.6 1.4a2.6 2.6 0 0 1-4.3.7L14.8 15H9.2l-1.9 2.1a2.6 2.6 0 0 1-4.3-.7L2.4 15A5 5 0 0 1 7 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11v3M5.5 12.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>Oyun</a>
   <a href="#settings" data-t="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ayarlar</a>
 </nav>
 <input type="file" id="file" accept="image/*,application/pdf,.cbz,.zip" multiple hidden>
-<input type="file" id="fileP" accept="image/*" multiple hidden>
-<input type="file" id="fileC" accept="image/*" capture="environment" hidden>
-<input type="file" id="fileF" accept="application/pdf,.pdf,.cbz,.zip,application/zip,application/x-cbz,.png,.jpg,.jpeg,.webp,.heic,.heif,.gif,.bmp" multiple hidden>
 <div class="ov" id="opts"><div class="sh">
   <input id="oName" aria-label="Kitabın adı">
   <button class="dlb" id="oDl">⬇ Cihaza indir</button>
@@ -230,7 +245,7 @@
 const $ = id => document.getElementById(id);
 const LANG_NAMES = {tr:"Turkish",en:"English",de:"German",fr:"French",es:"Spanish",it:"Italian",pt:"Portuguese",ru:"Russian",ar:"Arabic",az:"Azerbaijani",ja:"Japanese",ko:"Korean",zh:"Chinese"};
 let toastT;
-function toast(t, ms=2600){ const el=$("toast"); el.textContent=(typeof T==="function") ? T(t) : t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"), ms); }
+function toast(t, ms=1800){ ms = Math.min(ms, 3000); const el=$("toast"); el.textContent=(typeof T==="function") ? T(t) : t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"), ms); }
 function status(t){ toast(t, 60000); }
 function loadImage(file){
   return new Promise((res,rej) => { const img=new Image(); img.onload=()=>res(img); img.onerror=()=>rej(new Error("Resim açılamadı")); img.src=URL.createObjectURL(file); });
@@ -1278,7 +1293,7 @@ $("uLang").onchange = e => { S.lang = e.target.value; saveS(); };
 
 
 // ---------- arayüz dili ----------
-const EN = {"Sadece Android uygulamasında çalışır":"Only works in the Android app","Ekran çevirisi sadece Android'de var. iPhone ve iPad buna izin vermiyor.":"Screen translation is Android-only. iPhone and iPad don't allow it.","Ekran çevirisi için Android uygulamasını indir: yukarıdaki 📱 Uygulamayı indir butonu.":"Get the Android app for screen translation: use the 📱 Get the app button above.","Ekle":"Add","Resim, PDF veya CBZ linki yapıştır":"Paste an image, PDF or CBZ link","Link açılıyor…":"Opening link…","Geçerli bir link yapıştır.":"Paste a valid link.","Bu link bir resim, PDF ya da CBZ değil. Sayfanın kendisinin linkini yapıştır.":"This link isn't an image, PDF or CBZ. Paste the link of the page itself.","Bu link açılamadı. Dosyayı cihazına kaydedip 📁 Dosya ile yükle.":"Couldn't open this link. Save the file to your device and upload it with 📁 Files.","🎮 Ekran çevirisi":"🎮 Screen translation","Oyunlarda ve diğer uygulamalarda yazıları ekranın üstünde çevirir":"Translates text on top of games and other apps","📷 Kamera":"📷 Camera","Karakter isimleri":"Character names","Bu isimler her sayfada aynı yazılır. İstersen \"= \" ile nasıl yazılacağını belirt.":"These names stay the same on every page. Add \"= \" to set how they're written.","Resimler, PDF veya CBZ · bir bölümün tüm sayfaları":"Images, PDF or CBZ · all pages of a chapter","Bu dosya türü açılamıyor. Resim, PDF ya da CBZ seç.":"This file type can't be opened. Choose an image, PDF or CBZ.","Cihazında yer kalmadı. Birkaç kitabı ya da fotoğrafı silip tekrar dene.":"Your device is out of space. Delete a few books or photos and try again.","Sayfalar kaydedilemedi, tekrar dene.":"Couldn't save the pages, try again.","Bu dosya türü açılamıyor. Resim, PDF ya da CBZ seç.":"This file type can't be opened. Choose an image or PDF.","🖼 Galeri":"🖼 Photos","📁 Dosya":"📁 Files","Çeviri servisine ulaşılamadı. İnternetini kontrol edip sayfayı tekrar yükle.":"Couldn't reach the translation service. Check your internet and upload the page again.","Bugünlük ücretsiz çeviri hakkı doldu":"Today's free translations are used up","📱 Uygulamayı indir":"📱 Get the app","Web sitesinde çeviri yavaş olabilir. Daha hızlı ve kaliteli çeviri için yukarıdan uygulamayı indir.":"Translation can be slow on the website. For faster, better translation, get the app above.","Sayfalar": "Library", "Yükle": "Upload", "Sayfaları seç": "Choose pages", "Resimler veya PDF · bir bölümün tüm sayfaları": "Images or PDF · all pages of a chapter", "Çeviri dili": "Translate to", "Türkçe": "Turkish", "İngilizce": "English", "Almanca": "German", "Fransızca": "French", "İspanyolca": "Spanish", "İtalyanca": "Italian", "Portekizce": "Portuguese", "Rusça": "Russian", "Arapça": "Arabic", "Azerbaycanca": "Azerbaijani", "Japonca": "Japanese", "Korece": "Korean", "Çince": "Chinese", "Ücretsiz çeviri telefonda basit kalır ve günlük sınırı var. Çok daha iyi çeviri için": "Free translation on phones is basic and has a daily limit. For much better translation, add a free Gemini key in", "Ayarlar": "Settings", "'dan ücretsiz Gemini anahtarı ekleyebilirsin.": ".", "Sayfa çevirme": "Page turning", "Çevirme şekli": "Turning style", "Kitap": "Book", "Kaydırma": "Slide", "Dikey": "Vertical", "Okuma yönü": "Reading direction", "Sağdan sola": "Right to left", "Soldan sağa": "Left to right", "Kenara dokununca sayfa çevir": "Tap edges to turn pages", "Açık": "On", "Kapalı": "Off", "Görünüm": "Appearance", "Sayfa boyutu": "Page size", "Ekrana sığdır": "Fit screen", "Genişliğe sığdır": "Fit width", "Okuma ışığı": "Reading light", "Normal": "Normal", "Sıcak": "Warm", "Karanlık mod": "Dark mode", "Arka plan": "Background", "Siyah": "Black", "Beyaz": "White", "Çeviri": "Translation", "Çeviri türü": "Translation type", "Ücretsiz": "Free", "Akıllı (Gemini)": "Smart (Gemini)", "Ücretsiz: cihazında, sınırsız. Akıllı: daha iyi çeviri, kendi ücretsiz Gemini anahtarınla.": "Free: on your device. Smart: better translation with your own free Gemini key.", "Gemini anahtarı": "Gemini key", "Buradan ücretsiz anahtar al": "Get a free key here", "· Anahtar sadece bu cihazda saklanır.": "· The key is stored only on this device.", "Hakkında": "About", "Gizlilik Politikası": "Privacy Policy", "Kullanım Şartları": "Terms of Use", "Oku": "Read", "⬇ Cihaza indir": "⬇ Download to device", "Sil": "Delete", "Vazgeç": "Cancel", "Kaydet": "Save", "Uygulama dili": "App language", "English": "English", "Sayfa yükle": "Upload pages", "Kitabın adı": "Book title", "Geri": "Back", "Sol sayfa": "Left page", "Sağ sayfa": "Right page", "Kitabı indir": "Download book", "Henüz kitap yok.": "No books yet.", "Çevriliyor": "Translating", "Hazır": "Ready", "sayfa": "pages", "Yüklenenler": "Uploaded", "İlk sayfa": "First page", "Son sayfa": "Last page", "Gemini'nin günlük sınırı doldu, ücretsiz çeviriye geçildi": "Gemini's daily limit is reached, switched to free translation", "İndirme hazırlanamadı": "Couldn't prepare the download", "Hazırlanıyor…": "Preparing…", "İndirildi": "Downloaded", "İndirilemedi": "Download failed", "Açılıyor…": "Opening…", "Dosya açılamadı": "Couldn't open the file", "Eklendi, çeviriliyor": "Added, translating", "Gemini sınırı doldu, biraz sonra tekrar denenecek": "Gemini limit reached, will retry shortly", "Gemini anahtarı geçersiz görünüyor. Ayarlar'dan kontrol et.": "The Gemini key looks invalid. Check it in Settings.", "Bugünkü ücretsiz çeviri hakkı doldu. Ayarlar'dan ücretsiz Gemini anahtarı ekleyebilirsin.": "Today's free translations are used up. You can add a free Gemini key in Settings.", "Çeviri için Ayarlar'dan Gemini anahtarı ekle": "Add a Gemini key in Settings to translate", "Bu tarayıcı kayıt izni vermiyor": "This browser doesn't allow saving"};
+const EN = {"Sayfa ekle":"Add pages","Galeri, kamera, PDF veya CBZ · bir bölümün tüm sayfaları":"Gallery, camera, PDF or CBZ · all pages of a chapter","Oyun":"Game","Oyun ekranı çevirici":"Game screen translator","Oyunlardaki ve diğer uygulamalardaki yazıları, ekranın üstünde senin dilinde gösterir.":"Shows the text in games and other apps in your language, right on top of the screen.","Çeviriciyi aç":"Turn on translator","Nasıl çalışır?":"How does it work?","Bu özellik sadece Android uygulamasında var. iPhone ve iPad buna izin vermiyor.":"This is only in the Android app. iPhone and iPad don't allow it.","Bu özellik sadece Android uygulamasında çalışır. Uygulamayı Yükle sekmesinden indirebilirsin.":"This only works in the Android app. You can get it from the Upload tab.","Sadece Android'de var.":"Android only.","Önce Android uygulamasını indir.":"Get the Android app first.","Sadece Android uygulamasında çalışır":"Only works in the Android app","Ekran çevirisi sadece Android'de var. iPhone ve iPad buna izin vermiyor.":"Screen translation is Android-only. iPhone and iPad don't allow it.","Ekran çevirisi için Android uygulamasını indir: yukarıdaki 📱 Uygulamayı indir butonu.":"Get the Android app for screen translation: use the 📱 Get the app button above.","Ekle":"Add","Resim, PDF veya CBZ linki yapıştır":"Paste an image, PDF or CBZ link","Link açılıyor…":"Opening link…","Geçerli bir link yapıştır.":"Paste a valid link.","Bu link bir resim, PDF ya da CBZ değil. Sayfanın kendisinin linkini yapıştır.":"This link isn't an image, PDF or CBZ. Paste the link of the page itself.","Bu link açılamadı. Dosyayı cihazına kaydedip 📁 Dosya ile yükle.":"Couldn't open this link. Save the file to your device and upload it with 📁 Files.","🎮 Ekran çevirisi":"🎮 Screen translation","Oyunlarda ve diğer uygulamalarda yazıları ekranın üstünde çevirir":"Translates text on top of games and other apps","Karakter isimleri":"Character names","Bu isimler her sayfada aynı yazılır. İstersen \"= \" ile nasıl yazılacağını belirt.":"These names stay the same on every page. Add \"= \" to set how they're written.","Resimler, PDF veya CBZ · bir bölümün tüm sayfaları":"Images, PDF or CBZ · all pages of a chapter","Bu dosya türü açılamıyor. Resim, PDF ya da CBZ seç.":"This file type can't be opened. Choose an image, PDF or CBZ.","Cihazında yer kalmadı. Birkaç kitabı ya da fotoğrafı silip tekrar dene.":"Your device is out of space. Delete a few books or photos and try again.","Sayfalar kaydedilemedi, tekrar dene.":"Couldn't save the pages, try again.","Bu dosya türü açılamıyor. Resim, PDF ya da CBZ seç.":"This file type can't be opened. Choose an image or PDF.","Çeviri servisine ulaşılamadı. İnternetini kontrol edip sayfayı tekrar yükle.":"Couldn't reach the translation service. Check your internet and upload the page again.","Bugünlük ücretsiz çeviri hakkı doldu":"Today's free translations are used up","📱 Uygulamayı indir":"📱 Get the app","Web sitesinde çeviri yavaş olabilir. Daha hızlı ve kaliteli çeviri için yukarıdan uygulamayı indir.":"Translation can be slow on the website. For faster, better translation, get the app above.","Sayfalar": "Library", "Yükle": "Upload", "Sayfaları seç": "Choose pages", "Resimler veya PDF · bir bölümün tüm sayfaları": "Images or PDF · all pages of a chapter", "Çeviri dili": "Translate to", "Türkçe": "Turkish", "İngilizce": "English", "Almanca": "German", "Fransızca": "French", "İspanyolca": "Spanish", "İtalyanca": "Italian", "Portekizce": "Portuguese", "Rusça": "Russian", "Arapça": "Arabic", "Azerbaycanca": "Azerbaijani", "Japonca": "Japanese", "Korece": "Korean", "Çince": "Chinese", "Ücretsiz çeviri telefonda basit kalır ve günlük sınırı var. Çok daha iyi çeviri için": "Free translation on phones is basic and has a daily limit. For much better translation, add a free Gemini key in", "Ayarlar": "Settings", "'dan ücretsiz Gemini anahtarı ekleyebilirsin.": ".", "Sayfa çevirme": "Page turning", "Çevirme şekli": "Turning style", "Kitap": "Book", "Kaydırma": "Slide", "Dikey": "Vertical", "Okuma yönü": "Reading direction", "Sağdan sola": "Right to left", "Soldan sağa": "Left to right", "Kenara dokununca sayfa çevir": "Tap edges to turn pages", "Açık": "On", "Kapalı": "Off", "Görünüm": "Appearance", "Sayfa boyutu": "Page size", "Ekrana sığdır": "Fit screen", "Genişliğe sığdır": "Fit width", "Okuma ışığı": "Reading light", "Normal": "Normal", "Sıcak": "Warm", "Karanlık mod": "Dark mode", "Arka plan": "Background", "Siyah": "Black", "Beyaz": "White", "Çeviri": "Translation", "Çeviri türü": "Translation type", "Ücretsiz": "Free", "Akıllı (Gemini)": "Smart (Gemini)", "Ücretsiz: cihazında, sınırsız. Akıllı: daha iyi çeviri, kendi ücretsiz Gemini anahtarınla.": "Free: on your device. Smart: better translation with your own free Gemini key.", "Gemini anahtarı": "Gemini key", "Buradan ücretsiz anahtar al": "Get a free key here", "· Anahtar sadece bu cihazda saklanır.": "· The key is stored only on this device.", "Hakkında": "About", "Gizlilik Politikası": "Privacy Policy", "Kullanım Şartları": "Terms of Use", "Oku": "Read", "⬇ Cihaza indir": "⬇ Download to device", "Sil": "Delete", "Vazgeç": "Cancel", "Kaydet": "Save", "Uygulama dili": "App language", "English": "English", "Sayfa yükle": "Upload pages", "Kitabın adı": "Book title", "Geri": "Back", "Sol sayfa": "Left page", "Sağ sayfa": "Right page", "Kitabı indir": "Download book", "Henüz kitap yok.": "No books yet.", "Çevriliyor": "Translating", "Hazır": "Ready", "sayfa": "pages", "Yüklenenler": "Uploaded", "İlk sayfa": "First page", "Son sayfa": "Last page", "Gemini'nin günlük sınırı doldu, ücretsiz çeviriye geçildi": "Gemini's daily limit is reached, switched to free translation", "İndirme hazırlanamadı": "Couldn't prepare the download", "Hazırlanıyor…": "Preparing…", "İndirildi": "Downloaded", "İndirilemedi": "Download failed", "Açılıyor…": "Opening…", "Dosya açılamadı": "Couldn't open the file", "Eklendi, çeviriliyor": "Added, translating", "Gemini sınırı doldu, biraz sonra tekrar denenecek": "Gemini limit reached, will retry shortly", "Gemini anahtarı geçersiz görünüyor. Ayarlar'dan kontrol et.": "The Gemini key looks invalid. Check it in Settings.", "Bugünkü ücretsiz çeviri hakkı doldu. Ayarlar'dan ücretsiz Gemini anahtarı ekleyebilirsin.": "Today's free translations are used up. You can add a free Gemini key in Settings.", "Çeviri için Ayarlar'dan Gemini anahtarı ekle": "Add a Gemini key in Settings to translate", "Bu tarayıcı kayıt izni vermiyor": "This browser doesn't allow saving"};
 $("howBtn").onclick = () => { $("howBox").hidden = !$("howBox").hidden; };
 const T = x => (S.ui === "en" && EN[x]) ? EN[x] : x;
 const ORIG = new WeakMap();
@@ -1303,7 +1318,7 @@ function applyUI(){
 }
 
 // ---------- sekmeler ----------
-const TABS = ["read","upload","settings"];
+const TABS = ["read","upload","game","settings"];
 function route(){
   let t = (location.hash||"#read").slice(1);
   if (t==="reading"){ if (R && R.b) return; t = "read"; }
@@ -1312,6 +1327,7 @@ function route(){
   document.querySelectorAll("nav.bn a").forEach(a => a.classList.toggle("on", a.dataset.t===t));
   $("tabs").scrollTop = 0;
   if (t==="read") renderShelf(); if (t==="upload"){ renderUploads(); freeNote(); }
+  if (t==="game") gameSync();
 }
 window.addEventListener("hashchange", route);
 
@@ -1451,10 +1467,7 @@ function renderUploads(){
 }
 let upT;
 const upSoon = () => { clearTimeout(upT); upT = setTimeout(() => { if (R.b) return; const h = location.hash||"#read"; if (h==="#upload") renderUploads(); if (h==="#read" || h==="") renderShelf(); }, 250); };
-for (const id of ["file","fileP","fileF","fileC"]) $(id).onchange = e => { addFiles([...e.target.files]); e.target.value = ""; };
-$("pkPhoto").onclick = () => { prepFree(); $("fileP").click(); };
-$("pkFile").onclick = () => { prepFree(); $("fileF").click(); };
-$("pkCam").onclick = () => { prepFree(); $("fileC").click(); };
+$("file").onchange = e => { addFiles([...e.target.files]); e.target.value = ""; };
 // link ile yükleme: doğrudan resim/PDF/CBZ linki
 async function fetchLink(url){
   let blob = null, type = "";
@@ -1484,13 +1497,19 @@ $("lkForm").onsubmit = async e => {
   catch(err){ toast(err && err.code === "not_file" ? "Bu link bir resim, PDF ya da CBZ değil. Sayfanın kendisinin linkini yapıştır." : "Bu link açılamadı. Dosyayı cihazına kaydedip 📁 Dosya ile yükle.", 6000); }
 };
 // ekran çevirisi (sadece Android uygulamasında)
-$("scrBtn").hidden = false;
-$("scrBtn").querySelector("small").textContent = T(NATIVE ? "Oyunlarda ve diğer uygulamalarda yazıları ekranın üstünde çevirir" : "Sadece Android uygulamasında çalışır");
-$("scrBtn").onclick = () => {
-  if (NATIVE && NATIVE.screenStart) return NATIVE.screenStart(S.lang || "tr");
-  if (IS_IOS) return toast("Ekran çevirisi sadece Android'de var. iPhone ve iPad buna izin vermiyor.", 6000);
-  toast("Ekran çevirisi için Android uygulamasını indir: yukarıdaki 📱 Uygulamayı indir butonu.", 6000);
+// oyun ekranı çevirici (sadece Android uygulamasında)
+function gameSync(){
+  const ok = !!(NATIVE && NATIVE.screenStart);
+  $("gOn").checked = ok && !!(NATIVE.screenRunning && NATIVE.screenRunning());
+  $("gNote").hidden = ok;
+  if (!ok) $("gNote").textContent = T(IS_IOS ? "Bu özellik sadece Android uygulamasında var. iPhone ve iPad buna izin vermiyor." : "Bu özellik sadece Android uygulamasında çalışır. Uygulamayı Yükle sekmesinden indirebilirsin.");
+}
+$("gOn").onchange = e => {
+  if (!(NATIVE && NATIVE.screenStart)){ e.target.checked = false; gameSync(); return toast(IS_IOS ? "Sadece Android'de var." : "Önce Android uygulamasını indir."); }
+  if (e.target.checked) NATIVE.screenStart(S.lang || "tr");
+  else if (NATIVE.screenStop) NATIVE.screenStop();
 };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && (location.hash==="#game")) gameSync(); });
 document.addEventListener("dragover", e => e.preventDefault());
 document.addEventListener("drop", e => { e.preventDefault(); addFiles([...e.dataTransfer.files]); });
 document.addEventListener("dragenter", () => $("dz").classList.add("over"));
@@ -1800,7 +1819,7 @@ document.addEventListener("keydown", e => {
   try{
     B = (await DB.all("books")) || [];
     // yeni sürüm geldiyse eski çevirileri kendiliğinden yeniden yap (kitabı silmeye gerek kalmasın)
-    const APP_VER = "27";
+    const APP_VER = "28";
     let ver = null; try{ ver = localStorage.getItem("okuyo_ver"); }catch(e){}
     const redo = ver !== APP_VER;
     B.forEach(b => {
